@@ -2,7 +2,7 @@
 
 This gate applies after every implementation handoff.
 
-Current exception from higher-priority instructions: the theme/dialog-removal slice has no explicit test request, so tests are not added/run and this bundled automatic test gate is NOT RUN. Root records permitted typecheck/lint/build and fresh source review; manual section 15 covers theme/dialog behavior. Required StepInspector/light-only checks are superseded by `docs/THEME_AND_DIALOG_REMOVAL.md`. Do not infer current test/browser PASS from previous milestone evidence or restore the removed dialog to satisfy historical expectations.
+For a documentation-only mode design, inspect affected documents, links, status claims and diff; mark mode implementation and manual verification **not run**. For a later implementation, use the current relevant tests, typecheck, lint, build and fresh review. The historical theme/dialog-removal exception does not prohibit tests for new work. Do not infer current test/browser PASS from previous milestone evidence or restore the removed `/customize` route or INSPECT STEP dialog.
 
 ## Required evidence
 

@@ -9,6 +9,8 @@
   </p>
 </div>
 
+> **Planning note:** Beginner, Medium and High-level learning modes are [documented as a future design](docs/LEARNING_MODES.md), **not yet implemented** in the app. The seven Practice categories below remain unchanged. Future changes follow the [maintainability rules](docs/CODE_QUALITY_RULES.md).
+
 ## Learn through cause and effect
 
 1. **Predict** what happens when a worker fails, a checkpoint moves, or more workers join.
@@ -65,5 +67,7 @@ Use the **Next.js** preset, set **Root Directory** to `kafkalab`, install with `
 ## Explore the project
 
 [Developer guide](kafkalab/README.md) · [Current Flow & Guide design](docs/FLOW_GUIDE_LEARNING_REDESIGN.md) · [Architecture](docs/PROJECT_SPEC.md)
+
+[Three-mode proposal](docs/LEARNING_MODES.md) · [Beginner curriculum](docs/BEGINNER_MODE.md) · [Medium curriculum](docs/MEDIUM_MODE.md) · [High-level curriculum](docs/HIGH_LEVEL_MODE.md) · [Code-quality rules](docs/CODE_QUALITY_RULES.md)
 
 [Manual acceptance checks](docs/MANUAL_TEST_CHECKLIST.md#17-flow-and-guide-learning-redesign--current-slice) · [Handoff checklist](CHECKLIST.md) · [Current source review](.agents/review/FLOW_GUIDE_LEARNING_REVIEW.md)

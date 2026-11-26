@@ -1,5 +1,11 @@
 # Review checklist
 
+For a docs-only mode proposal, review `docs/LEARNING_MODES.md`, only affected curricula, `docs/CODE_QUALITY_RULES.md`, links, and current/proposed labels. The questions below apply to **future implementation** when relevant; historical UI assertions are subordinate to `docs/FLOW_GUIDE_LEARNING_REDESIGN.md`. A documentation diff cannot pass runtime questions or manual mode acceptance.
+
+- [ ] Are Beginner, Medium and High-level independently documented, with one shared simulator, freely switchable preference and no claim that the mode selector already exists?
+- [ ] Do mode changes leave records, group checkpoints, Practice answers, learning progress and theme unchanged; are captured and live evidence kept distinct?
+- [ ] Are maintainability findings tied to concrete duplicated rules, fabricated evidence, unnecessary abstractions or stale documentation rather than an author's presumed origin?
+
 - [ ] Does the engine preserve partition-local monotonic offsets?
 - [ ] Is committed offset the next record to read?
 - [ ] Is lag `LEO - committedOffset`?
@@ -10,17 +16,17 @@
 - [ ] Are duplicate/loss scenarios explained correctly?
 - [ ] Is the core free of UI/framework imports?
 - [ ] Are visible record windows, timeline/chart history, and animation bounded, with retained logical history and the reset boundary documented honestly?
-- [ ] Are acceptance criteria current and verification limits stated? For the theme/dialog-removal slice, no tests are added/run; the full automatic test gate is NOT RUN under higher-priority scope, and old test expectations cannot require restoring StepInspector.
+- [ ] Are acceptance criteria current and verification limits stated? The theme/dialog-removal no-test restriction was historical; future implementation needs fresh relevant tests and gates. Old tests cannot require restoring StepInspector.
 - [ ] Is there backend/infrastructure scope creep beyond the local-first product boundary?
 - [ ] Are accessibility and reduced-motion requirements covered?
 - [ ] Does every visible flow node and edge come from simulation state?
 - [ ] Are flow IDs stable and graph rendering bounded?
 - [ ] Can a learner understand the route without long canvas copy?
-- [ ] For the current explicit request, is the whole StepInspector/INSPECT STEP component/overlay removed from Flow and Customize without replacement, while normal selection/focus and Customize Activity details remain useful?
+- [ ] Are StepInspector/INSPECT STEP and `/customize` still removed without a replacement overlay, while normal selection/focus and the Activity perspective remain useful?
 - [ ] Does node movement avoid mutating Kafka simulation state?
 - [ ] Does the process canvas use red, black, white, and gray consistently?
-- [ ] Is `/` almost entirely the polished process-flow canvas?
-- [ ] Are custom actions, forms, configuration, metrics, and timeline on `/customize`, with only compact playback/sample/reset and selected inspection on `/`?
+- [ ] Is `/` focused on a useful question, a real partition path, essential causal evidence and a short inline challenge rather than configuration walls or unrelated metrics?
+- [ ] Are the seven chart perspectives available with explicit Run/Pause and Reset controls, while `/customize` still returns 404?
 - [ ] Is the send/read/save walkthrough on `/guide`, with its reset and disabled automatic commit explained before starting?
 - [ ] Do route transitions preserve one client-side simulation state?
 - [ ] Do both light default and charcoal/gray/red dark styling cover text/focus/canvas/charts/inputs, with an accessible far-right shared-header toggle, validated independent persistence, and saved preference before visible paint?
@@ -45,8 +51,8 @@
 - [ ] Is `producerId` clearly labelled as optional local teaching provenance rather than an intrinsic Kafka record/wire field? Do newly produced records trace to their source while older persisted records remain unknown without migration/reset? Does the opening toolbar create fresh unique order keys while Guide keeps `order-7F3K9`?
 - [ ] Is processing success/failure stored on delivery attempts, with failure retaining the topic record and committed offset, and retry reusing the message ID with a new attempt?
 - [ ] Does the review explain that both commit modes stop before the latest failed attempt and emit `offset-commit-blocked`, while current-position/commit-too-soon skips only pending unprocessed work under the lab safety policy? Does it state that real Kafka permits explicit commits past failed work?
-- [ ] Do activity pulses expire around `1800ms`, clean up on pause/reset/unmount, and leave simulation state unchanged? Does the execution strip separately label `stored`, `checkpoint Σ`, and `commit lag`?
-- [ ] Do normal Activity record/detail controls remain keyboard accessible without opening the retired step overlay or imposing its focus/Escape behavior?
+- [ ] Do activity pulses expire around `1800ms`, clean up on pause/reset/unmount, and leave simulation state unchanged? Are stored records, checkpoint and lag explained distinctly where relevant?
+- [ ] Do normal Activity and optional node detail controls remain keyboard accessible without opening the retired step overlay or imposing its focus/Escape behavior?
 - [ ] Does `acks=all` use current ISR and min ISR instead of requiring every configured replica?
 - [ ] Does the commit visual communicate a group checkpoint without suggesting payload deletion or business success?
 - [ ] Is every Guide, Advanced, inspector, scenario, and Practice claim reconciled with `docs/KAFKA_KNOWLEDGE_AUDIT.md` and official Apache sources?

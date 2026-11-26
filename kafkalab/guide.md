@@ -22,6 +22,8 @@ The loop repeats after every implementation handoff. An agent must not report `C
 
 When behavior changes, update the relevant user story, specification, and acceptance criterion before changing code. Bug fixes only require documentation changes when the existing documentation is inaccurate or the behavior is intentionally changing.
 
+The proposed three learning modes are documented in [`../docs/LEARNING_MODES.md`](../docs/LEARNING_MODES.md) with independent Beginner, Medium and High-level curricula. They are not shipped controls or new routes. Consult the relevant `learning-modes` skill for later implementation. Use [`../docs/CODE_QUALITY_RULES.md`](../docs/CODE_QUALITY_RULES.md) and the `code-quality` skill for reviewable maintainability guidance. Docs-only planning ends with doc/diff review and does not claim runtime acceptance.
+
 ## Ownership
 
 | Area | Owner |
@@ -42,7 +44,7 @@ No two agents edit the same file concurrently. The orchestrator resolves shared-
 
 The application has these user-facing routes:
 
-- `/` is the focused beginner workspace. Its bottom tabs switch among Flow, Partitions, Consumers, Offsets & lag, Delivery, Replication, and Activity projections without changing simulation state.
+- `/` is the focused question-led workspace. Its bottom tabs switch among Flow, Partitions, Consumers, Offsets & lag, Delivery, Replication, and Activity projections without changing simulation state; the current app has no mode chooser.
 - `/guide` provides the beginner walkthrough and a send/read/save exercise. Its first step clearly states that it resets the workflow and disables automatic commit. Guide experiments use internal store actions and return learners to the chart; there is no Customize route.
 - `/practice` and its category routes retain interview practice and learning progress. Direct `/customize` visits must return 404 because that route is removed.
 

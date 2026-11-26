@@ -1,5 +1,17 @@
 # Acceptance Criteria
 
+## Proposed future slice: three learning modes — NOT IMPLEMENTED
+
+The following criteria are unverified future work, not acceptance evidence for the shipped app. See [LEARNING_MODES.md](LEARNING_MODES.md) and the isolated [Beginner](BEGINNER_MODE.md), [Medium](MEDIUM_MODE.md) and [High-level](HIGH_LEVEL_MODE.md) contracts.
+
+- [ ] A single accessible selector exposes exactly Beginner, Medium and High-level in Flow and Guide without replacing `/`, `/guide`, `/practice` or the seven category URLs.
+- [ ] Switching modes changes instructional focus and content only; it never runs a scenario, resets or mutates records, positions, attempts, assignments, quiz answers or theme.
+- [ ] Beginner focuses a real path and supports send/read/save; Medium uses real ownership/lag/replay/failure evidence; High-level frames broker, delivery and design tradeoffs without inventing advanced controls or external effects.
+- [ ] All modes preserve the seven chart perspectives, five stable experiment IDs, the Guide one-record exercise and all 350 Practice questions. Quiz category `middle` is not renamed to `medium`.
+- [ ] Mode preference has its own versioned, validated, recoverable browser storage; existing saved workflows remain paused on reload. Selecting or restoring a mode never silently replaces the paused 24-record reference fixture or treats captured results as live evidence.
+- [ ] Keyboard, small-screen, light/dark and reduced-motion access work in each mode; essential evidence is not gated by score, animation, color or hover.
+- [ ] Kafka accuracy and explicit simplifications are preserved; docs and changed code satisfy [CODE_QUALITY_RULES.md](CODE_QUALITY_RULES.md), focused tests and current engineering gates. Manual evidence uses [section 18](MANUAL_TEST_CHECKLIST.md#18-three-learning-modes--proposed); no readiness claim is made from documentation alone.
+
 ## Current slice: Flow and Guide learning redesign
 
 The 2026-10-09 request supersedes the Run/Reset-only toolbar, tooltips-as-primary-teaching, and collapsed-only experiment requirements below. The bounded contract is [FLOW_GUIDE_LEARNING_REDESIGN.md](FLOW_GUIDE_LEARNING_REDESIGN.md); earlier theme/chart/learning check results are historical.

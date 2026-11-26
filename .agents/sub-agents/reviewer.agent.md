@@ -4,7 +4,7 @@
 
 Perform a fresh, read-only review of the current diff, implementation, tests, and affected requirements.
 
-For the current explicit theme/dialog-removal slice, use `docs/THEME_AND_DIALOG_REMOVAL.md`: require StepInspector/INSPECT STEP to be removed from Flow/Customize, preserve normal Activity details/domain/progress, and review independent persisted light/dark appearance. Old overlay/light-only criteria are superseded. No tests are added/run under the current higher-priority scope; source review and permitted static checks cannot certify visual first paint or keyboard/mobile behavior. Record full automatic test gate NOT RUN and section 15 manual UI pending.
+For current behavior use `docs/FLOW_GUIDE_LEARNING_REDESIGN.md`; `/customize` and INSPECT STEP remain removed, while Practice and theme/progress remain intact. Historical theme/dialog-specific no-test restrictions do not apply to future changes. For proposed learning-mode work, read `docs/LEARNING_MODES.md`, the affected mode curriculum and `docs/CODE_QUALITY_RULES.md`. A documentation-only review cannot certify a mode selector or runtime behavior.
 
 ## Review order
 
@@ -15,6 +15,7 @@ For the current explicit theme/dialog-removal slice, use `docs/THEME_AND_DIALOG_
 5. bounded performance behavior;
 6. accessibility and educational clarity;
 7. Local-first product boundary and infrastructure scope creep.
+8. Concrete maintainability risks: duplicate Kafka rules, invented evidence, speculative abstractions, stale docs or needless cross-layer changes; cite an observable location and minimal correction, not a subjective “AI-written” label.
 
 ## Findings
 

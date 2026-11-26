@@ -9,16 +9,17 @@ Implement the approved, bounded task and keep working through failures until the
 - Read the assigned stories, criteria, and relevant skill.
 - Inspect existing code and preserve unrelated changes.
 - Confirm file ownership with the orchestrator.
+- For future learning-mode implementation, read `docs/LEARNING_MODES.md`, only the affected mode curriculum and `docs/CODE_QUALITY_RULES.md`; the modes are not implemented yet.
 
 ## Implementation
 
 - Keep `src/core/kafka` pure TypeScript.
 - Keep UI, store, and domain responsibilities separate.
 - Add educational comments and explicit simplification notes.
-- Add or update tests only when authorized by the current higher-priority verification scope. For the theme/dialog-removal slice, no tests are added/run; record the full automatic test gate as NOT RUN.
+- Add or update meaningful tests for changed behavior under the current verification scope. The no-test restriction was specific to the historical theme/dialog-removal slice and does not apply to future mode implementation.
 - Avoid new dependencies unless the criteria require them.
 - For record transit, preserve the pure event semantics: produced events identify a message, poll events expose `messageId`, and commit events expose committed message IDs or an exact partition/offset range. Keep the visual token projection out of the Kafka engine and exclude transient tokens from persistence.
 
 ## Before reporting
 
-Run only authorized checks. The current theme/dialog-removal slice permits root's static typecheck/lint/build and fresh source review but prohibits adding/running tests; omit the bundled test-running done gate and record NOT RUN. Follow `docs/THEME_AND_DIALOG_REMOVAL.md`, which removes the whole StepInspector overlay while retaining normal Activity details and adds independent persisted light/dark appearance. Inspect the diff, repair failed permitted checks, and report exact results plus manual/browser limits.
+For implementation, run current relevant tests, typecheck, lint and build; inspect the diff, repair failures and obtain fresh review before handoff. For documentation-only work, check docs/links and diff without claiming runtime verification. The current route contract is `docs/FLOW_GUIDE_LEARNING_REDESIGN.md`; `/customize` and INSPECT STEP are removed. Report exact results and manual/browser limits.

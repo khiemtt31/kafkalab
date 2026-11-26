@@ -1,5 +1,9 @@
 # Roadmap
 
+## Proposed next slice: three learning modes — documentation only
+
+Plan a Beginner, Medium and High-level instructional layer over the existing Flow/Guide/Practice experience. See [LEARNING_MODES.md](LEARNING_MODES.md) for the shared contract and the separate [Beginner](BEGINNER_MODE.md), [Medium](MEDIUM_MODE.md) and [High-level](HIGH_LEVEL_MODE.md) curricula. This is **not implemented**: no mode selector, new mode routes, preference storage or mode-specific runtime exists yet. Follow [CODE_QUALITY_RULES.md](CODE_QUALITY_RULES.md) to avoid parallel simulator implementations and unnecessary refactors. Do not mark delivery or manual acceptance until separate implementation and verification are completed.
+
 ## Current UI slice: Flow and Guide learning redesign
 
 Follow [FLOW_GUIDE_LEARNING_REDESIGN.md](FLOW_GUIDE_LEARNING_REDESIGN.md): make chart perspectives answer concrete questions, expose real causal relationships and failure evidence, reuse the five shared prediction/experiment/evidence workflows on Flow and Guide, preserve the first one-record lesson, and remove redundant introduction/filler. Practice stays intact. The request supersedes passive tooltips and Run/Reset-only controls; `/customize` and INSPECT STEP remain removed. Record fresh implementation checks, independent review, and manual section 17 evidence. Earlier milestone gates do not certify this work.

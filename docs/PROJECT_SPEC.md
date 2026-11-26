@@ -1,5 +1,7 @@
 # Project Specification
 
+> **Current behavior versus future design:** This file describes the shipped local-first Flow/Guide/Practice app. The proposed three-level learning experience is specified separately in [LEARNING_MODES.md](LEARNING_MODES.md) and its three isolated mode documents. No mode selector, mode routes or mode preference is implemented yet. For future work apply [CODE_QUALITY_RULES.md](CODE_QUALITY_RULES.md); neither proposal changes the current route or simulator contract by itself.
+
 ## Product goal
 
 Build a complete local-first interactive application that teaches Apache Kafka by simulating behavior and visualizing state changes. It is a learning playground, not a Kafka administration dashboard and not a real Kafka client. The app must run without infrastructure today and remain ready for deployment later.

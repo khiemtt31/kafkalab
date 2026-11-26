@@ -1,5 +1,18 @@
 # Build Checklist
 
+## Proposed next work — three learning modes (documentation-only)
+
+status: `PROPOSED` for modes; current release and existing Flow/Guide manual acceptance below remain separate.
+
+- [x] Specify one shared [mode contract](docs/LEARNING_MODES.md), isolated [Beginner](docs/BEGINNER_MODE.md), [Medium](docs/MEDIUM_MODE.md) and [High-level](docs/HIGH_LEVEL_MODE.md) curricula, and [concrete code-quality rules](docs/CODE_QUALITY_RULES.md).
+- [x] Cross-link proposed stories, acceptance criteria, roadmap, specification, agent routing and skills without changing current routes, simulator or quiz banks.
+- [x] Docs-only static review: `git diff --check` passed; a local Markdown-link check found 0 missing relative targets among 29 changed Markdown files. This is not a runtime or external-URL check.
+- [x] Fresh read-only documentation review identified one contradictory action rule and two stale handoff/status notes; all three were corrected in `docs/LEARNING_MODES.md`, this checklist and `docs/KAFKA_KNOWLEDGE_AUDIT.md`. No runtime review was claimed.
+- [ ] Implement a mode selector, mode preference and teaching adaptations **only if separately requested**; then run relevant tests, typecheck, lint, build, diff inspection and fresh review.
+- [ ] Run [manual section 18](docs/MANUAL_TEST_CHECKLIST.md#18-three-learning-modes--proposed) and obtain user acceptance of the implemented modes. No current documentation review constitutes runtime or manual proof.
+
+Application tests, typecheck, lint, build, browser/manual checks and deployment were **NOT RUN** for this design slice. Application code, tests and dependencies are out of scope.
+
 Check items in order. Do not start a later milestone while an earlier milestone has failing automated checks.
 
 ## Vercel release — 2026-10-10
@@ -86,15 +99,13 @@ All engineering gates pass for the five guided experiments and finite packet lif
 
 Exact evidence, screenshots, remaining limitations, and repair files: [UI_REDESIGN_HANDOFF.md](.agents/review/UI_REDESIGN_HANDOFF.md). The numbered build sections below retain the full requirements for future changes; they are not a claim that already implemented features are missing.
 
-## Continue without Codex
+## Continue from the current contract
 
-1. Read [docs/THEME_AND_DIALOG_REMOVAL.md](docs/THEME_AND_DIALOG_REMOVAL.md) and the current slice in [docs/IMPLEMENTATION_CHECKLIST.md](docs/IMPLEMENTATION_CHECKLIST.md). Historical inspector/167-test/packet-browser evidence does not certify this new slice.
-2. The current production build is running at `http://localhost:3000`, with one listener and none on 3001–3017 at handoff. This is server availability, not browser UI proof. Before a later manual switch or rebuild, enter `kafkalab`, run `npm run stop`, verify port 3000 is free with `lsof -nP -iTCP:3000 -sTCP:LISTEN` (no listener output), then use one chosen dev/start mode. **Load reference flow** replaces simulator/layout only and preserves Practice/learning/theme. Archives/deployment are outside scope.
-3. Follow section 15 of [docs/MANUAL_TEST_CHECKLIST.md](docs/MANUAL_TEST_CHECKLIST.md), then relevant earlier regressions on normal Activity surfaces. Old StepInspector dialog checks are retired. Record pass/fail and reproduction steps.
-4. For a failure, update the affected story/criterion and change the linked implementation file in the handoff. Do not add/run tests for this slice unless explicitly requested. Keep Kafka semantics in `src/core/kafka`, state adaptation in `src/store`, and display behavior in `src/components`.
-5. For this slice, root records the permitted static `npm run typecheck`, `npm run lint`, and `npm run build` plus fresh source review. Do not add/run tests or invoke the bundled test-running done gate; mark full automatic test gate NOT RUN. Stop/verify the port before any later user-authorized server-mode switch or rebuild, and record exact results/limits.
-6. Use `npm run start` against the passing production build, repeat the repaired browser steps, and check keyboard, reduced motion, mobile behavior, and independent learning progress.
-7. Keep the theme/dialog slice `IN_PROGRESS` through implementation and permitted static checks/fresh source review. When those pass, report full automatic test gate NOT RUN and manual UI limits before `READY_FOR_MANUAL_TEST`; use `COMPLETE` only after user acceptance. Historical packet/learning gates remain separate.
+1. For existing app acceptance, read [docs/FLOW_GUIDE_LEARNING_REDESIGN.md](docs/FLOW_GUIDE_LEARNING_REDESIGN.md) and perform [manual section 17](docs/MANUAL_TEST_CHECKLIST.md#17-flow-and-guide-learning-redesign--current-slice); record user pass/fail evidence. The historical theme/dialog handoff above and section 15 do not govern current verification.
+2. For a later mode implementation, first read [docs/LEARNING_MODES.md](docs/LEARNING_MODES.md), only the affected curriculum, proposed stories/criteria and [docs/CODE_QUALITY_RULES.md](docs/CODE_QUALITY_RULES.md). Mode selection must not change the shared simulation or Practice answers.
+3. Keep Kafka semantics in `kafkalab/src/core/kafka`, state adaptation in `kafkalab/src/store`, and display behavior in `kafkalab/src/components`. For an implementation slice, run current relevant tests, lint, build and typecheck (build first on a fresh checkout), inspect the diff, obtain fresh review, then run [manual section 18](docs/MANUAL_TEST_CHECKLIST.md#18-three-learning-modes--proposed). Do not reuse older test/browser evidence.
+4. Do not assume a server is still running merely because a historical handoff said so. If a local preview is needed, follow [kafkalab/README.md](kafkalab/README.md) and avoid concurrent dev/production listeners on port 3000.
+5. `COMPLETE` for an implementation requires the current automated gate **and** user manual acceptance. The mode proposal remains `PROPOSED` until a separately requested implementation is delivered.
 
 ## 0. Foundation
 

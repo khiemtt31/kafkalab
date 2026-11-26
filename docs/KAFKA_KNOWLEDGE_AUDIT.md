@@ -1,6 +1,8 @@
 # Kafka Knowledge Audit
 
-Current UI slice note: [THEME_AND_DIALOG_REMOVAL.md](THEME_AND_DIALOG_REMOVAL.md) removes StepInspector/INSPECT STEP and adds independent light/dark appearance. Normal Activity details and all Kafka teaching/data boundaries remain. The packet/learning gates below are historical for this new slice; no tests are added/run, full automatic test gate is NOT RUN, and theme/dialog browser acceptance is manual section 15.
+> Current documentation-only design: the proposed [three learning modes](LEARNING_MODES.md) reuse the Kafka accuracy boundaries in this audit; they have not been implemented or separately runtime-verified. The theme/dialog slice note and inventory below are historical review evidence, not the current route contract.
+
+Historical theme/dialog slice note: [THEME_AND_DIALOG_REMOVAL.md](THEME_AND_DIALOG_REMOVAL.md) removed StepInspector/INSPECT STEP and added independent light/dark appearance. Its no-test gate and manual section 15 are historical and do not govern future mode work. The current shipped route/learning contract is [FLOW_GUIDE_LEARNING_REDESIGN.md](FLOW_GUIDE_LEARNING_REDESIGN.md). Kafka teaching/data accuracy boundaries below remain applicable.
 
 Status: `CONTENT_REVIEWED_2026-10-04`
 

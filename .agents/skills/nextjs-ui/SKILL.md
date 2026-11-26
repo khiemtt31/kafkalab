@@ -17,9 +17,9 @@ Render domain state from the store; do not implement Kafka algorithms inside com
 
 ## Route shell and novice experience
 
-- Keep `/` almost entirely the polished live process-flow canvas. Do not place forms, dense detail cards, long introductions, or a metrics dashboard on that route.
-- Put custom actions and configuration on `/customize`, including producer input, consumer controls, scenarios, advanced concepts, metrics, timeline, and normal Activity detail panels. Keep compact controls on `/`; the explicit current request removes the entire StepInspector/INSPECT STEP overlay from Flow and Customize. Do not replace or restore it from historical docs/tests.
-- Put the beginner walkthrough, its send/read/save exercise, and plain-language explanations on `/guide`. Explain that starting the exercise resets the workflow and turns off automatic commits.
+- Keep `/` a focused question-led flow with seven chart perspectives, visible diagnosis, Run/Pause and Reset, plus an inline prediction/run/evidence challenge. Keep long introductions, configuration walls and unrelated dashboard filler out.
+- `/customize` and the StepInspector/INSPECT STEP overlay are removed; direct `/customize` visits return 404. Do not restore these historical surfaces. Provide essential Flow/Delivery evidence visibly, with deliberate optional details rather than tooltip-only teaching.
+- Put active learning choices and the original send/read/save exercise on `/guide`. Explain that starting the exercise resets the workflow and turns off automatic commits.
 - Preserve one client-side simulation state across route navigation.
-- Keep canvas labels short. Detailed teaching belongs on `/guide` and normal `/customize` Activity surfaces; graph selection must not open the retired step overlay.
+- Keep canvas labels short and causal evidence visible. Optional details belong in deliberate node detail, Guide reference or the existing Activity perspective; graph selection must not open the retired step overlay.
 - Provide light default and a charcoal/gray/red dark theme throughout the app, with a far-right accessible shared-header toggle, validated independent persistence, and saved preference applied before visible paint. Theme changes never mutate simulator/playback/quiz/learning state. Use text labels in addition to color; no extra dependencies.

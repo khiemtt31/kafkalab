@@ -1,5 +1,9 @@
 # Definition of Done
 
+## Documentation-only design gate
+
+The three-mode [learning design](LEARNING_MODES.md) is a **proposal**, not an implementation milestone. For a documentation-only request, verify links, current/proposed/historical status language, mode isolation, code-quality review guidance and the diff. Record that runtime tests, typecheck, lint, build and manual mode checks were not run; do not use `READY_FOR_MANUAL_TEST` for unimplemented modes. Future implementation has its own full fresh gate and [manual section 18](MANUAL_TEST_CHECKLIST.md#18-three-learning-modes--proposed). This does not change existing section 17 manual acceptance.
+
 ## Current Flow/Guide learning redesign scope
 
 Follow [FLOW_GUIDE_LEARNING_REDESIGN.md](FLOW_GUIDE_LEARNING_REDESIGN.md) and manual section 17. The new question-led workbench, focused paths, visible diagnosis, and deliberate optional details supersede earlier Run/Reset-only and hover-first requirements. Meaningful tests, typecheck, lint, build, diff inspection, fresh independent review, and production HTTP smoke are engineering gates; browser visual/interaction acceptance remains separate. Exact final results are recorded in [CHECKLIST.md](../CHECKLIST.md).

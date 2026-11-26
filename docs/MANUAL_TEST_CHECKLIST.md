@@ -187,3 +187,17 @@ Contract: [FLOW_GUIDE_LEARNING_REDESIGN.md](FLOW_GUIDE_LEARNING_REDESIGN.md). Ru
 - [ ] Enable reduced motion and repeat a prediction/run/result cycle plus keyboard chart navigation. Visible path labels, state, failure diagnosis, and evidence convey the outcome without moving packets. Check browser console for uncaught errors during run, navigation, theme change, and reload.
 - [ ] Confirm navigation remains Flow/Guide/Practice, `/customize` returns 404, Practice still has seven categories with existing questions/progress, and the footer retains HANZO branding. No new infrastructure, deployment, or credentialed service is required.
 - [ ] Record fresh typecheck/lint/relevant test/build outcomes, independent review findings/fixes, exercised browser checks, and precise remaining manual limits. User acceptance of the learning experience remains unchecked until accepted; prior automated/browser evidence does not certify this redesign.
+
+## 18. Three learning modes — proposed
+
+**Do not run or mark these checks passed yet.** Beginner, Medium and High-level are documented future behavior in [LEARNING_MODES.md](LEARNING_MODES.md), not current controls. When implementation is approved, use an isolated browser profile and record evidence separately from section 17.
+
+- [ ] Visit Flow and Guide and switch freely among all three modes by keyboard and pointer; no new routes are required. Return to each route and verify the selected teaching level is coherent and all seven chart perspectives remain accessible.
+- [ ] Before and after switching, compare stored record IDs/offsets, owners, current/committed positions, selected group, playback state, quiz answers, learning progress and theme. None changes solely because of a mode switch; no experiment reruns and captured results are not labelled live.
+- [ ] Beginner: finish the existing explicit Send example → Read record → Save progress exercise and explain the difference between stored, processed and committed evidence. The paused reference workflow is not replaced until Send example.
+- [ ] Medium: run scaling, replay, premature commit and failure/retry cases; check actual assignments, attempts, lag, group-scoped skip and separate manual commit evidence.
+- [ ] High-level: inspect the actual replication/acknowledgement context and compare delivery guarantees, ordering and advanced concept limitations without invented operations, external side effects or Kafka wire-protocol claims.
+- [ ] Switch to `/practice`; verify all seven existing URLs and all 350 questions/progress remain accessible. `middle` remains the category slug, independent of Medium mode.
+- [ ] Reload with a valid, missing, malformed and unavailable mode preference. Valid choice restores without starting playback; invalid choice defaults to Beginner without deleting saved simulator/quiz/theme/learning data. Test reset isolation separately.
+- [ ] At 320px/390px and desktop, both themes and reduced-motion setting, use mode controls and evidence with keyboard and assistive technology. No explanation depends solely on motion, color or hover.
+- [ ] Record current tests, typecheck, lint, build, fresh review, manual results and remaining limits for the actual implementation slice; do not reuse this documentation change as runtime verification.

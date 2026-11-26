@@ -1,5 +1,21 @@
 # User Stories
 
+## Proposed future stories — three learning modes (not implemented)
+
+These stories are design requirements only. [LEARNING_MODES.md](LEARNING_MODES.md) is the proposed contract; the current Flow/Guide/Practice stories below remain the implemented route contract.
+
+### US-48 Switch instructional depth without changing the workflow
+
+As a learner, I can freely switch among Beginner, Medium and High-level on the existing Flow and Guide routes, so I can adjust the explanation while retaining the same records, group checkpoints, captured/live distinction and Practice progress.
+
+### US-49 Follow an isolated mode path
+
+As a learner, I can follow the chosen mode's documented questions, actions and actual evidence without a separate Kafka model, a quiz prerequisite or a tooltip-only explanation. I can still reach all seven chart views, five existing experiments and all Practice categories.
+
+### US-50 Resume the learning preference safely
+
+As a learner, I can reload into a validated mode preference that is independent from simulator, Practice, learning participation and theme data; an invalid or blocked preference falls back to Beginner or in-memory selection without deleting existing progress.
+
 ## US-01 Produce and partition a message
 
 As a learner, I can enter a key and value, produce a message, and see the selected partition and allocated offset so I understand append-only logs and partition-local offsets.

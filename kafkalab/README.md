@@ -10,6 +10,8 @@
 
 The Next.js application lives in this directory. Its learning loop is **predict → run → inspect actual evidence → explain → try another case**. The shared simulator powers the chart, five causal challenges, and the first-record exercise.
 
+**Future design, not shipped:** [Beginner / Medium / High-level modes](../docs/LEARNING_MODES.md) have separate [Beginner](../docs/BEGINNER_MODE.md), [Medium](../docs/MEDIUM_MODE.md), and [High-level](../docs/HIGH_LEVEL_MODE.md) curricula. The app currently has no mode selector or mode preference. The existing Practice category `middle` remains separate from the proposed Medium mode. Future implementation follows the [maintainability rules](../docs/CODE_QUALITY_RULES.md).
+
 ## Pages
 
 | Route | Experience |
@@ -78,5 +80,7 @@ The framework and commands are recorded in [`vercel.json`](vercel.json). See [de
 ## Working on a change
 
 Start with the [current Flow & Guide contract](../docs/FLOW_GUIDE_LEARNING_REDESIGN.md), [project specification](../docs/PROJECT_SPEC.md), and [repository instructions](AGENTS.md). Preserve Practice progress, independent resets, and the distinction between captured experiment evidence and live chart state.
+
+For future level-specific work, read the shared [mode contract](../docs/LEARNING_MODES.md) and only the affected curriculum. For docs-only planning, review links, status claims and the diff; do not claim the app implements the proposal or that runtime checks passed.
 
 The [handoff checklist](../CHECKLIST.md) records engineering checks; the [current source review](../.agents/review/FLOW_GUIDE_LEARNING_REVIEW.md) records review scope. Browser interaction, mobile layout, theme appearance, and learning acceptance require the [current manual checks in section 17](../docs/MANUAL_TEST_CHECKLIST.md#17-flow-and-guide-learning-redesign--current-slice).

@@ -1,5 +1,9 @@
 # Implementation Checklist
 
+## Proposed mode work (not started)
+
+Before a future implementation, use [LEARNING_MODES.md](LEARNING_MODES.md), the three linked curricula and [CODE_QUALITY_RULES.md](CODE_QUALITY_RULES.md). Keep one engine/store, avoid duplicated scenarios and preserve the existing routes and Practice IDs. The documentation-only planning slice is **not** a passed build gate or a delivered mode. Track mode-selector implementation, preference migration, accessible per-mode lessons, meaningful tests, fresh review and [manual section 18](MANUAL_TEST_CHECKLIST.md#18-three-learning-modes--proposed) in a new handoff when work begins.
+
 This is the detailed version of the root [CHECKLIST.md](../CHECKLIST.md). Use it when working without Codex.
 
 For each item: update docs, implement code, add tests, run checks, inspect the diff, and record the result before moving on.

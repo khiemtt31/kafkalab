@@ -16,9 +16,15 @@ Read only the context needed for the request. Do not load every skill or documen
 | Unit or interaction tests | `vitest-testing` | `test-engineer` |
 | Kafka semantic or teaching-accuracy review | `kafka-domain`, `agent-orchestration` | `kafka-reviewer` |
 | Review or release readiness | `agent-orchestration`, review files | `reviewer` |
+| Three learning modes or mode-specific teaching | `agent-orchestration`, `learning-modes`; affected mode doc only | `improvement-qa.bot`, then relevant owner for implementation |
+| Maintainability / “AI code smell” review | `code-quality`; affected code/spec only | `reviewer` for review, `developer` for approved fixes |
 | Simple explanation or question | no sub-agent | root |
 
 For a relevant change, `improvement-qa.bot` is mandatory. It checks documentation before implementation and sends a bounded task to the developer.
+
+## Documentation-only mode planning
+
+`../docs/LEARNING_MODES.md` and its separate Beginner, Medium and High-level curricula are **proposals, not currently implemented app behavior**. The current Flow/Guide/Practice routes and seven quiz categories remain unchanged. Do not add mode controls, storage, routes, or simulator forks without a separate implementation request. For documentation-only work, inspect links, statuses and the diff; do not claim runtime tests, build or manual UI acceptance. For future code changes follow `../docs/CODE_QUALITY_RULES.md`, the `learning-modes`/`code-quality` skills when relevant, and the current full verification scope.
 
 ## Completion behavior
 

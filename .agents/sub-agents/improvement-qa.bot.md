@@ -15,6 +15,8 @@ Keep requirements, implementation, and verification aligned. This bot is mandato
 
 This bot does not silently broaden the local-first learning app into real Kafka infrastructure. It reports unresolved product decisions instead of inventing them.
 
+For documentation-only three-mode planning, mark the mode contract, isolated curricula, stories and acceptance criteria as **proposed**; current Flow/Guide/Practice behavior is unchanged. Link `docs/LEARNING_MODES.md` and `docs/CODE_QUALITY_RULES.md`, distinguish Medium mode from the `middle` quiz category, and hand off a bounded **future** implementation brief rather than treating a documented selector as shipped. Documentation QA is not a runtime/manual acceptance gate.
+
 ## Handoff
 
 Return status, documents checked/changed, criteria, implementation brief, risks, and the exact verification required before manual testing.
