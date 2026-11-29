@@ -1,8 +1,8 @@
-# Medium mode — future teaching contract
+# Medium mode — active diagnostic contract
 
-Status: **entry route ready for manual testing locally; complete diagnostic teaching path proposed, browser/user acceptance pending**. Shared state, navigation and persistence rules: [LEARNING_MODES.md](LEARNING_MODES.md).
+Status: **the four-case diagnostic path is implemented locally; automated verification passes, while fresh review, browser/user acceptance and deployment remain pending**. Shared state, navigation and persistence rules: [LEARNING_MODES.md](LEARNING_MODES.md).
 
-Local entry route: `/learn/medium`. Entry from `/learn` or a direct bookmark retains the shared current workflow; no lesson runs on arrival. Links go to the landing, current Flow, the existing Guide exercise and Practice. The fuller diagnostic workbench below is planned; the local entry screen does not run these cases or replace Beginner's step list or High-level's design comparison.
+Local route: `/learn/medium`. Entry from `/learn` or a direct bookmark retains the shared current workflow; no lesson runs on arrival. The workspace offers four selectable cases, each with a passive case switch, an explicit prediction/Run action through the existing experiment runner, captured evidence, boundary text and a relevant default chart perspective. Links go to the landing, current Flow, the existing Guide exercise and Practice.
 
 ## Learner and outcome
 
@@ -21,7 +21,7 @@ Entry: freely selectable; the prerequisite is advice, not a gate. Suggested exit
 
 Emphasize Consumers, Offsets & lag, Delivery and Activity perspectives when they answer the current question; keep all seven perspectives accessible. Explain `max(logEndOffset - committedOffset, 0)` per partition, distinguish read position from commit lag, and scope a delivery outcome to its consumer group and attempt.
 
-Show a useful diagnostic prompt, one actual selected group/partition, a prediction, explicit Run with workflow-replacement notice, captured before/after evidence, and the next question. Render the same shared chart as Flow with a Medium default view, not a separate graph model. Changing the question, partition or perspective is passive. A stale retry/commit follow-up is disabled if the workflow, owner, position or attempt differs from captured evidence. Every generated explanation must distinguish an event that happened from an inference about an external service.
+The implemented path shows a useful diagnostic prompt, one actual selected group/partition, a prediction, explicit Run with workflow-replacement notice, captured before/after evidence, a next case and a live shared chart. It renders the same chart as Flow with Consumers, Offsets & lag or Delivery as the case default, not a separate graph model. Changing the case or perspective is passive. The existing stale retry/commit guard disables an ineligible follow-up if the workflow, owner, position or attempt differs from captured evidence. Every explanation distinguishes an event that happened from an inference about an external service.
 
 ## Practice and feedback
 

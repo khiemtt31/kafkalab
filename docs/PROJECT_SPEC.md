@@ -1,6 +1,6 @@
 # Project Specification
 
-> **Local foundation versus future teaching:** This file describes Flow `/`, Guide `/guide` and Practice `/practice`. The [three-workspace architecture](LEARNING_MODES.md) now has `/learn` and `/learn/{beginner,medium,high-level}` **entry routes** and an independent last-used preference in local source; automated checks and fresh review pass but browser/user acceptance remains pending, and this work is not deployed. The three isolated curricula specify future teaching paths, not different Kafka models. Full lessons and the [24-item QA backlog](LEARNING_WORKSPACE_BACKLOG.md) remain planned under [CODE_QUALITY_RULES.md](CODE_QUALITY_RULES.md).
+> **Shared core plus active workspaces:** This file describes Flow `/`, Guide `/guide` and Practice `/practice`. The [three-workspace architecture](LEARNING_MODES.md) also has `/learn` and `/learn/{beginner,medium,high-level}` with an independent last-used preference and three active local curricula. All three reuse one Kafka model, store, experiment runner and chart renderer; they do not create different Kafka models. Automated checks pass, while fresh review, browser/user acceptance and deployment remain separate gates. Remaining [24-item QA backlog](LEARNING_WORKSPACE_BACKLOG.md) work is cross-cutting Practice/accessibility polish under [CODE_QUALITY_RULES.md](CODE_QUALITY_RULES.md).
 
 ## Product goal
 

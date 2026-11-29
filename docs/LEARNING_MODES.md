@@ -1,25 +1,26 @@
 # Three learning workspaces — foundation and staged curricula
 
-Status: **the route/navigation foundation and Beginner steps 1–4 are `READY_FOR_MANUAL_TEST` locally**; automated checks pass and fresh review reports zero P0/P1/actionable P2. Browser/user acceptance and deployment remain pending. The Beginner shared-chart path, Medium/High-level active curricula, and later UI/Practice improvements remain staged. Existing Flow `/`, Guide `/guide` and Practice `/practice` remain in place; the bounded [foundation slice](WORKSPACE_FOUNDATION_SLICE.md) does not replace the [Flow/Guide contract](FLOW_GUIDE_LEARNING_REDESIGN.md).
+Status: **the foundation and all three active workspace curricula are implemented locally; automated verification passes, while fresh review, browser acceptance and deployment remain pending for this rebuild.** The remaining staged work is cross-cutting Practice/accessibility polish, not a second simulator or mode curriculum. Existing Flow `/`, Guide `/guide` and Practice `/practice` remain in place; the bounded [foundation slice](WORKSPACE_FOUNDATION_SLICE.md) does not replace the [Flow/Guide contract](FLOW_GUIDE_LEARNING_REDESIGN.md).
 
 ## Decisions from learner QA
 
 - Build **three distinct teaching workspaces**, not a single page with swapped copy: Beginner, Medium, High-level. They may share underlying UI primitives, the chart renderer and experiments; their questions, ordered learning paths, default focus and depth must be recognizably different.
+- Present the first workspace to learners as **Simple**. Preserve the established `/learn/beginner` URL and saved `beginner` preference ID for compatibility; this is a visible-name change, not a route or storage migration.
 - Add a **mode landing page at `/learn`**, with direct routes `/learn/beginner`, `/learn/medium`, `/learn/high-level`. Keep `/` as Flow and `/guide` working with its one-record exercise. Preserve `/practice` and all seven existing quiz category URLs. `/customize` continues to return 404.
 - Keep **one shared Kafka simulation**, not one copy per workspace. Entering `/learn` or switching workspaces changes teaching/navigation only. Current records, group/partition positions, playback state, quiz answers and theme survive navigation. A reload still restores playback paused.
-- The learner selected **all 24 improvement topics**. [LEARNING_WORKSPACE_BACKLOG.md](LEARNING_WORKSPACE_BACKLOG.md) records them and their phased ownership; this first documentation phase defines architecture and learning paths, not 24 simultaneous UI implementations.
-- The next six choices were all selected: text wireframes, three workspace UI specifications, mobile/accessibility design, Practice integration design, and an initial bounded route/navigation slice. The learner has since authorized continuing the complete rebuild in sequential bounded slices. [LEARNING_WORKSPACE_UI.md](LEARNING_WORKSPACE_UI.md) distinguishes the delivered foundation and Beginner steps 1–4 from remaining design/implementation work.
+- The learner selected **all 24 improvement topics**. [LEARNING_WORKSPACE_BACKLOG.md](LEARNING_WORKSPACE_BACKLOG.md) records them and their phased ownership; the three mode curricula now use sequential active journeys rather than placeholder entry screens.
+- The learner has authorized continuing the complete rebuild in sequential bounded slices. [LEARNING_WORKSPACE_UI.md](LEARNING_WORKSPACE_UI.md) distinguishes the implemented three-mode journeys from remaining Practice/accessibility polish.
 
 ## Route contract and migration
 
-| URL | Local foundation | Later planned teaching |
+| URL | Current local implementation | Remaining work |
 | --- | --- | --- |
 | `/` | Question-led Flow | Still the same shared Flow workspace and URL; new Learn navigation points to `/learn` |
 | `/guide` | Active lesson plus Send/Read/Save | Still works, including bookmarked URLs and the original exercise; Beginner links to the same exercise/action, not a second Kafka model |
 | `/learn` | Landing with three choices, honest shared state, optional validated Resume and links to existing surfaces | Expand only in a separately scoped slice |
-| `/learn/beginner` | Shared interactive Send/Read/Save exercise plus focused keyed-ordering lesson; both use the shared simulator/experiment runner | Add a focused shared-chart path and finish remaining curriculum; [Beginner contract](BEGINNER_MODE.md) |
-| `/learn/medium` | Diagnostic entry question and links to Flow/Guide and existing Practice sets | Ownership, lag and delivery cases; [Medium contract](MEDIUM_MODE.md) |
-| `/learn/high-level` | Evidence/limits entry question and links to existing cases | Deeper design tradeoffs and replication boundaries; [High-level contract](HIGH_LEVEL_MODE.md) |
+| `/learn/beginner` | **Simple** workspace: shared Send/Read/Save exercise, focused keyed-ordering lesson, and embedded shared chart | Four-step concrete record path; existing URL and `beginner` preference ID remain for compatibility; [Simple contract](BEGINNER_MODE.md) |
+| `/learn/medium` | Four selectable diagnostic cases with shared experiment evidence and relevant live chart defaults | Ownership, lag and delivery cases; [Medium contract](MEDIUM_MODE.md) |
+| `/learn/high-level` | Five selectable tradeoff/limits cases, including explicit replay comparison and replication inspection | Delivery tradeoffs, broker boundaries and production proof; [High-level contract](HIGH_LEVEL_MODE.md) |
 | `/practice` and `/practice/{category}` | Hub and seven fixed categories | Unchanged destinations, questions, answers, IDs and URLs; workspaces recommend existing categories rather than cloning them |
 | `/customize` | 404 | Remains 404; no mode redirects into a removed route |
 
@@ -29,7 +30,7 @@ Status: **the route/navigation foundation and Beginner steps 1–4 are `READY_FO
 
 | Surface | Teaching shape | Default focus | Progression |
 | --- | --- | --- | --- |
-| Beginner | Short, explicit send → read → save steps with definitions and a real path | One actual partition/record, optional technical detail | Suggested, not gated |
+| Simple (Beginner contract) | Short, explicit send → read → save steps with definitions and a real path | One actual partition/record, optional technical detail | Suggested, not gated |
 | Medium | Investigate an owner, checkpoint or failure, predict, run and diagnose | Relevant Consumers, Offsets & lag or Delivery evidence | Suggested cases, revisitable |
 | High-level | Compare tradeoffs and model limits with source-backed claims | Relevant Replication/Delivery evidence plus limitations | Open-ended design reasoning |
 
@@ -51,5 +52,5 @@ Use native links for routes and native buttons for actions, clear focus order/vi
 
 1. **Phase 1: architecture and paths (docs):** align this contract, the three isolated curricula, stories/criteria, route migration and the 24-topic backlog. This phase alone has no runtime acceptance claim.
 2. **Phase 2: authorized workspace foundation:** add routes, landing, validated preference and shared-state/direct-entry checks under [WORKSPACE_FOUNDATION_SLICE.md](WORKSPACE_FOUNDATION_SLICE.md). Keep old URLs working; do not call the full learning paths implemented from this shell.
-3. **Phase 3: active rebuild authorized:** implement distinct workspace journeys and the selected Flow, Guide, Practice, mobile, accessibility and maintainability improvements in sequential bounded slices from the backlog, not one broad rewrite. The learner authorized continuing through the full agreed workspace criteria; each slice still needs its own checks and review.
-4. **Each implementation slice:** relevant tests, typecheck, lint, build, diff inspection, fresh review and applicable [manual mode checks](MANUAL_TEST_CHECKLIST.md#18-three-learning-modes--proposed). Manual acceptance and `READY_FOR_MANUAL_TEST` are not established by this document.
+3. **Phase 3: active rebuild authorized:** implement distinct workspace journeys and the selected Flow, Guide, Practice, mobile, accessibility and maintainability improvements in sequential bounded slices from the backlog, not one broad rewrite. The three mode journeys are now implemented; remaining slices still need their own checks, fresh review, manual acceptance and release boundaries.
+4. **Each implementation slice:** relevant tests, typecheck, lint, build, diff inspection, fresh review and applicable [manual mode checks](MANUAL_TEST_CHECKLIST.md#18-three-learning-modes--implementation-slice-browser-acceptance-pending). Manual acceptance and `READY_FOR_MANUAL_TEST` are not established by this document.

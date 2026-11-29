@@ -1,8 +1,8 @@
-# High-level mode — future teaching contract
+# High-level mode — active tradeoff contract
 
-Status: **entry route ready for manual testing locally; complete tradeoff teaching path proposed, browser/user acceptance pending**. Shared state, navigation and persistence rules: [LEARNING_MODES.md](LEARNING_MODES.md).
+Status: **the five-case tradeoff path is implemented locally; automated verification passes, while fresh review, browser/user acceptance and deployment remain pending**. Shared state, navigation and persistence rules: [LEARNING_MODES.md](LEARNING_MODES.md).
 
-Local entry route: `/learn/high-level`. Entry from `/learn` or a direct bookmark presents a design question about the **current** shared workflow without loading a scenario. Links return to landing, current Flow, Guide and shared Practice. The deeper tradeoff journey below remains future work; this entry is not a cloned operations dashboard.
+Local route: `/learn/high-level`. Entry from `/learn` or a direct bookmark presents a design question about the **current** shared workflow without loading a scenario. The workspace offers five selectable cases with explicit experiment/inspection actions, local observation, Kafka concept, tradeoff, production evidence and model-boundary text. Links return to landing, current Flow, Guide and shared Practice; this is not a cloned operations dashboard.
 
 ## Learner and outcome
 
@@ -20,7 +20,7 @@ Entry: freely selectable with no score gate. Suggested exit check: explain a rel
 | 4 | What does a retry actually resolve? | Run `failure-retry-commit`; commit separately if still eligible | Same record, later successful attempt, then distinct checkpoint; note the lab's failed-work guard and stale-evidence protection |
 | 5 | Which advanced features are simulated versus described? | Consult optional advanced reference and the knowledge audit | Qualify transactions, exactly-once scope, liveness, retention, schema evolution and Streams; never claim this UI runs real brokers, a schema registry or external systems |
 
-The High-level presentation may reveal more technical metadata and source links by default, but it must not duplicate a configuration dashboard on Flow or obscure the selected question. If an advanced concept is only represented as educational state in the current implementation, label it as such; do not promise runnable controls that the route does not expose.
+The implemented presentation reveals more technical metadata and boundary text by default, but it does not duplicate a configuration dashboard on Flow or obscure the selected question. If an advanced concept is only represented as educational state in the current implementation, it labels it as such; it does not promise runnable controls that the route does not expose.
 
 For each design case, separate **local observation**, **Kafka concept**, **tradeoff**, and **production evidence still needed**. Show the relevant shared chart perspective with all seven still available; make source/boundary detail keyboard reachable. Do not compare two captured experiments as if they are simultaneous live workflows. Running a case can replace the *one* shared simulation only after an explicit warned action, and returning to another workspace never reruns it.
 

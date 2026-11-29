@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { KafkaVisualLab } from "@/components/KafkaVisualLab";
 import { useKafkaLabStoreAdapter, useKafkaStore } from "@/store/kafka-store";
@@ -75,5 +75,16 @@ describe("chart tabs and accessible tool navigation", () => {
     render(<KafkaVisualLab store={{ ...store, actions: { ...store.actions } }} />);
     expect(screen.queryByRole("complementary", { name: "Interactive Kafka challenge" })).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Run flow" })).toBeInTheDocument();
+  });
+
+  it("embeds the shared chart without nesting a main landmark or exposing a duplicate challenge", () => {
+    render(<KafkaVisualLab store={useKafkaStore.getState()} embedded initialVariant="offsets" showChallenge={false} />);
+    const chart = screen.getByRole("region", { name: "Shared Kafka chart" });
+    expect(screen.queryAllByRole("main")).toHaveLength(0);
+    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("Read, processed, or saved?");
+    expect(within(chart).getAllByRole("tab")).toHaveLength(7);
+    expect(within(chart).getByRole("tab", { name: "Offsets & lag" })).toHaveAttribute("aria-selected", "true");
+    expect(within(chart).getByTestId("chart-panel")).toHaveTextContent("offsets");
+    expect(screen.queryByRole("complementary", { name: "Interactive Kafka challenge" })).not.toBeInTheDocument();
   });
 });

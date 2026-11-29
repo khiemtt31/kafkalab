@@ -40,7 +40,7 @@ export function OneRecordExercise({ showPrediction = false }: OneRecordExerciseP
 
   return <section className="kl-first-record" aria-labelledby="exercise-title">
     <div className="kl-first-record-heading">
-      <span className="kl-overline">{showPrediction ? "BEGINNER / ONE ORDER" : "NEW TO KAFKA?"}</span>
+      <span className="kl-overline">{showPrediction ? "SIMPLE / ONE ORDER" : "NEW TO KAFKA?"}</span>
       <h2 id="exercise-title">{showPrediction ? "Where did the order go?" : "Move your first order"}</h2>
       <p>Send example replaces the current workflow with one record and automatic saving off.</p>
     </div>

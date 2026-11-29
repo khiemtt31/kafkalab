@@ -15,6 +15,11 @@ vi.mock("next/link", () => ({
   ),
 }));
 
+vi.mock("@/components/KafkaProcessCanvas", () => ({
+  KafkaProcessCanvas: ({ variant, panelId }: { variant: string; panelId: string }) => <div id={panelId} data-testid="chart-panel">{variant}</div>,
+}));
+vi.mock("@/hooks/useReducedMotion", () => ({ useReducedMotion: () => false }));
+
 beforeEach(() => {
   vi.useFakeTimers();
   localStorage.clear();
@@ -33,11 +38,11 @@ describe("learning route entry surfaces", () => {
   it("offers three distinct paths and no invented Resume for a new visitor", () => {
     render(<LearnPage />);
     expect(screen.getByRole("heading", { level: 1, name: "Learn Kafka by following evidence" })).toBeVisible();
-    for (const mode of ["Beginner", "Medium", "High-level"]) {
-      expect(screen.getByRole("link", { name: `Open ${mode} workspace` })).toHaveAttribute("href", `/learn/${mode.toLowerCase()}`);
+    for (const [mode, href] of [["Simple", "/learn/beginner"], ["Medium", "/learn/medium"], ["High-level", "/learn/high-level"]]) {
+      expect(screen.getByRole("link", { name: `Open ${mode} workspace` })).toHaveAttribute("href", href);
     }
     expect(screen.queryByRole("link", { name: /Resume/ })).not.toBeInTheDocument();
-    expect(screen.getByText(/Beginner is a good starting point/)).toBeVisible();
+    expect(screen.getByText(/Simple is a good starting point/)).toBeVisible();
     expect(screen.getByRole("link", { name: "Open current Flow" })).toHaveAttribute("href", "/");
     expect(screen.getByRole("link", { name: "Open Guide exercise and experiments" })).toHaveAttribute("href", "/guide");
     expect(screen.getByRole("link", { name: "Browse all Practice sets" })).toHaveAttribute("href", "/practice");
@@ -58,9 +63,9 @@ describe("learning route entry surfaces", () => {
       progress: useLearningProgress.getState().progress,
     };
     const surfaces = [
-      { page: <BeginnerPage />, heading: "Beginner workspace", question: /Where does an order go/, practice: "/practice/easy", lesson: "Trace one order" },
-      { page: <MediumPage />, heading: "Medium workspace", question: /Why can finished work replay/, practice: "/practice/middle", lesson: "Investigate a surprising result" },
-      { page: <HighLevelPage />, heading: "High-level workspace", question: /What does this evidence prove/, practice: "/practice/extreme-hard", lesson: "Review evidence and limits" },
+      { page: <BeginnerPage />, heading: "Simple workspace", question: /Where does an order go/, practice: "/practice/easy", lesson: "Simple: trace one order" },
+      { page: <MediumPage />, heading: "Medium workspace", question: /Why can finished work replay/, practice: "/practice/middle", lesson: "Follow ownership, positions and delivery evidence" },
+      { page: <HighLevelPage />, heading: "High-level workspace", question: /What does this evidence prove/, practice: "/practice/extreme-hard", lesson: "Separate local observation from production proof" },
     ];
     for (const surface of surfaces) {
       const view = render(surface.page);
@@ -73,12 +78,28 @@ describe("learning route entry surfaces", () => {
       expect(within(workflow).getByText(/distance from each partition's saved \(committed\) next offset to its log end/)).toHaveTextContent("It does not prove processing success.");
       expect(screen.getByRole("link", { name: "Learn / All workspaces" })).toHaveAttribute("href", "/learn");
       expect(within(screen.getByRole("navigation", { name: "Recommended Practice sets" })).getAllByRole("link").map((link) => link.getAttribute("href"))).toContain(surface.practice);
-      if (surface.heading === "Beginner workspace") {
+      if (surface.heading === "Simple workspace") {
+        expect(screen.getByText("SIMPLE / ONE ORDER")).toBeVisible();
         expect(screen.getByRole("button", { name: "Send example" })).toBeEnabled();
         expect(screen.getByRole("button", { name: "Read record" })).toBeDisabled();
         expect(screen.getByRole("button", { name: "Save progress" })).toBeDisabled();
+        const chart = screen.getByRole("region", { name: "Shared Kafka chart" });
+        expect(within(chart).getAllByRole("tab")).toHaveLength(7);
+        expect(within(chart).getByRole("tab", { name: "Flow" })).toHaveAttribute("aria-selected", "true");
+        expect(within(chart).getByTestId("chart-panel")).toHaveTextContent("flow");
+        expect(screen.getAllByRole("main")).toHaveLength(1);
+        fireEvent.click(within(chart).getByRole("tab", { name: "Consumers" }));
+        expect(within(chart).getByTestId("chart-panel")).toHaveTextContent("consumers");
+      } else if (surface.heading === "Medium workspace") {
+        expect(screen.getByRole("button", { name: "Ownership" })).toHaveAttribute("aria-pressed", "true");
+        expect(screen.getByRole("button", { name: "Run challenge" })).toBeDisabled();
+        expect(screen.getByRole("region", { name: "Shared Kafka chart" })).toBeVisible();
+        expect(within(screen.getByRole("region", { name: "Shared Kafka chart" })).getByRole("tab", { name: "Consumers" })).toHaveAttribute("aria-selected", "true");
       } else {
-        expect(screen.queryByRole("button", { name: /Run challenge|Send example/ })).not.toBeInTheDocument();
+        expect(screen.getByRole("button", { name: "Replay vs skip" })).toHaveAttribute("aria-pressed", "true");
+        expect(screen.getAllByRole("button", { name: "Run challenge" })).toHaveLength(2);
+        expect(screen.getAllByRole("region", { name: "Shared Kafka chart" })).toHaveLength(1);
+        expect(within(screen.getByRole("region", { name: "Shared Kafka chart" })).getByRole("tab", { name: "Delivery" })).toHaveAttribute("aria-selected", "true");
       }
       expect(useKafkaStore.getState().simulation).toBe(baseline.simulation);
       expect(useKafkaStore.getState().snapshot).toBe(baseline.snapshot);
@@ -114,7 +135,7 @@ describe("learning route entry surfaces", () => {
     expect(screen.getAllByRole("status").find((status) => status.textContent?.includes("Saved workspace choice was invalid"))).toBeInTheDocument();
     landing.unmount();
     render(<BeginnerPage />);
-    expect(screen.getByRole("heading", { name: "Beginner workspace" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Simple workspace" })).toBeVisible();
     expect(screen.getAllByRole("status").find((status) => status.textContent?.includes("Saved workspace choice was invalid"))).toBeInTheDocument();
     expect(useWorkspacePreference.getState().lastUsed).toBe("beginner");
   });
@@ -183,5 +204,50 @@ describe("learning route entry surfaces", () => {
     expect(screen.getByText(/These are captured results from your earlier run/)).toBeVisible();
     expect(screen.getByText("Captured from this run")).toBeVisible();
     page.unmount();
+  });
+
+  it("runs Medium's selected diagnostic case and keeps case navigation passive", () => {
+    render(<MediumPage />);
+    const before = useKafkaStore.getState().snapshot;
+    fireEvent.click(screen.getByLabelText("No: two members are idle, and the hot partition has one owner"));
+    expect(useKafkaStore.getState().snapshot).toBe(before);
+    fireEvent.click(screen.getByRole("button", { name: "Run challenge" }));
+
+    const after = useKafkaStore.getState().snapshot;
+    expect(after.consumers).toHaveLength(5);
+    expect(after.partitions).toHaveLength(3);
+    expect(after.consumers.filter((consumer) => consumer.assignedPartitions.length > 0)).toHaveLength(3);
+    expect(after.consumers.filter((consumer) => consumer.assignedPartitions.length === 0)).toHaveLength(2);
+    expect(screen.getByText("Captured from this run")).toBeVisible();
+
+    const afterRun = useKafkaStore.getState().snapshot;
+    fireEvent.click(screen.getByRole("button", { name: "Replay and lag" }));
+    expect(useKafkaStore.getState().snapshot).toBe(afterRun);
+    expect(screen.getByRole("heading", { name: "Does completed work still count as lag?" })).toBeVisible();
+    expect(within(screen.getByRole("region", { name: "Shared Kafka chart" })).getByRole("tab", { name: "Offsets & lag" })).toHaveAttribute("aria-selected", "true");
+  });
+
+  it("keeps High-level comparison runs explicit and labels the shared chart as live evidence", () => {
+    render(<HighLevelPage />);
+    const before = useKafkaStore.getState().snapshot;
+    expect(screen.getByText(/captured comparisons, not simultaneous live workflows/)).toBeVisible();
+    expect(screen.getAllByRole("button", { name: "Run challenge" })).toHaveLength(2);
+    expect(screen.getAllByRole("button", { name: "Run challenge" }).every((button) => button.hasAttribute("disabled"))).toBe(true);
+
+    fireEvent.click(screen.getByLabelText("The same record can be delivered again"));
+    expect(useKafkaStore.getState().snapshot).toBe(before);
+    fireEvent.click(screen.getAllByRole("button", { name: "Run challenge" })[0]);
+    expect(screen.getByText("Captured from this run")).toBeVisible();
+    const afterRun = useKafkaStore.getState().snapshot;
+
+    fireEvent.click(screen.getByRole("button", { name: "Broker evidence" }));
+    expect(useKafkaStore.getState().snapshot).toBe(afterRun);
+    expect(screen.getByRole("heading", { name: "What can acknowledgements and replicas prove?" })).toBeVisible();
+    const chart = screen.getByRole("region", { name: "Shared Kafka chart" });
+    expect(within(chart).getAllByRole("tab")).toHaveLength(7);
+    expect(within(chart).getByRole("tab", { name: "Replication" })).toHaveAttribute("aria-selected", "true");
+    const prepareReplication = screen.queryByRole("button", { name: "Prepare replication evidence (acks=all)" });
+    if (prepareReplication) fireEvent.click(prepareReplication);
+    expect(useKafkaStore.getState().snapshot.cluster?.requiredAcks).toBe("all");
   });
 });

@@ -1,6 +1,6 @@
 # Kafka Knowledge Audit
 
-> Current documentation-only design: the proposed [three learning modes](LEARNING_MODES.md) reuse the Kafka accuracy boundaries in this audit; they have not been implemented or separately runtime-verified. The theme/dialog slice note and inventory below are historical review evidence, not the current route contract.
+> The active [three learning modes](LEARNING_MODES.md) reuse the Kafka accuracy boundaries in this audit. Their local implementation is covered by automated tests; browser/manual acceptance remains pending. The theme/dialog slice note and inventory below is historical review evidence, not the current route contract.
 
 Historical theme/dialog slice note: [THEME_AND_DIALOG_REMOVAL.md](THEME_AND_DIALOG_REMOVAL.md) removed StepInspector/INSPECT STEP and added independent light/dark appearance. Its no-test gate and manual section 15 are historical and do not govern future mode work. The current shipped route/learning contract is [FLOW_GUIDE_LEARNING_REDESIGN.md](FLOW_GUIDE_LEARNING_REDESIGN.md). Kafka teaching/data accuracy boundaries below remain applicable.
 

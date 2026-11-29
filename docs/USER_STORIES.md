@@ -1,12 +1,12 @@
 # User Stories
 
-## Three learning modes — foundation locally implemented, full teaching proposed
+## Three learning modes — active curricula locally implemented, acceptance pending
 
-The `/learn` routes, shared-state navigation and validated preference in US-48/50 exist locally; Beginner steps 1–4 partially implement US-49 with shared exercises and the existing keyed-ordering experiment. Root automated checks pass; independent review/manual acceptance for step 4 and deployment remain pending. Medium/High-level active teaching, Beginner shared-chart path, and the remaining [24 selected improvements](LEARNING_WORKSPACE_BACKLOG.md) are still being built in bounded slices.
+The `/learn` routes, shared-state navigation and validated preference in US-48/50 exist locally; US-49 now has active Simple, Medium and High-level journeys using shared exercises, the five existing experiments, and the seven-view chart. Full tests, typecheck, lint and build, fresh review, browser/manual acceptance and deployment are separate gates; the first four automated checks are run for this slice, while browser/manual acceptance and deployment remain pending. Remaining [24 selected improvements](LEARNING_WORKSPACE_BACKLOG.md) are cross-cutting Practice/accessibility/quality work, not placeholder mode curricula.
 
 ### US-48 Choose a separate learning workspace without changing the workflow
 
-As a learner, I can open `/learn`, choose a distinct Beginner, Medium or High-level workspace and switch between their routes without running a lesson or changing the shared records, playback state, group checkpoints, captured/live distinction or Practice progress. Existing `/`, `/guide` and Practice bookmarks still work.
+As a learner, I can open `/learn`, choose a distinct Simple, Medium or High-level workspace and switch between their routes without running a lesson or changing the shared records, playback state, group checkpoints, captured/live distinction or Practice progress. Existing `/`, `/guide` and Practice bookmarks still work. Simple retains `/learn/beginner` and saved ID `beginner` for compatibility.
 
 ### US-49 Follow an isolated mode path
 

@@ -1,6 +1,6 @@
 # Workspace UI design — wireframes and interaction contract
 
-Status: **design for all four `/learn` screens; foundation and Beginner steps 1–4 are implemented locally, and the learner authorized the remaining rebuild as sequential bounded slices**. Review/manual acceptance for step 4 and deployment are pending; the Beginner shared-chart path, full Medium/High-level curricula, and later Practice/chart improvements remain planned in [LEARNING_WORKSPACE_BACKLOG.md](LEARNING_WORKSPACE_BACKLOG.md). [LEARNING_MODES.md](LEARNING_MODES.md) owns route, storage and shared-state semantics; the three mode curricula own Kafka lesson sequences.
+Status: **design for all four `/learn` screens; foundation and active Simple, Medium and High-level journeys are implemented locally, and the learner authorized the remaining rebuild as sequential bounded slices**. Automated verification passes; fresh review/manual acceptance and deployment are pending. Remaining work is Practice/accessibility/chart polish in [LEARNING_WORKSPACE_BACKLOG.md](LEARNING_WORKSPACE_BACKLOG.md). The visible name is Simple; `/learn/beginner` and preference ID `beginner` stay stable for compatibility. [LEARNING_MODES.md](LEARNING_MODES.md) owns route, storage and shared-state semantics; the three mode curricula own Kafka lesson sequences.
 
 ## Shared frame
 
@@ -17,26 +17,26 @@ The header stays reachable at 320px/390px without pushing the theme control out 
 
 ### First implementation slice versus full design
 
-The **foundation slice** created accessible landing/workspace routes, header navigation, a validated last-used preference and concise distinct workspace entry surfaces with actual shared snapshot context. A subsequent **Beginner slice** embeds the Guide's shared one-record Send/Read/Save component with passive prediction and actual result feedback. Neither slice duplicates the engine, experiment runner, Guide action owner or quiz bank. Remaining mode-specific chart layouts/paths, Medium and High-level lessons, wrong-answer analysis, missed-question review, and further accessibility/visual work are authorized but not yet implemented. Persistent per-workspace mastery is not authorized. Show the existing Flow/Guide/Practice as working actions rather than fake Run buttons.
+The **foundation slice** created accessible landing/workspace routes, header navigation, a validated last-used preference and concise distinct workspace entry surfaces with actual shared snapshot context. The **three-mode slice** embeds the Guide's shared one-record Send/Read/Save component in Simple, four diagnostic experiment cases in Medium, and five tradeoff/limits cases in High-level; all reuse the engine, store, experiment runner, chart renderer and quiz bank. Wrong-answer analysis, missed-question review, and further Practice/accessibility/visual polish remain separate slices. Persistent per-workspace mastery is not authorized. Show the existing Flow/Guide/Practice as working actions rather than fake Run buttons.
 
-The **later UI slices** may render the shared chart in each workspace, add the distinct prediction/evidence journeys below and upgrade Practice; they must reuse one engine/store, the five experiment IDs, and the seven chart views.
+The **later UI slices** may add distinct prediction/evidence journeys in other workspaces and upgrade Practice; they must reuse one engine/store, the five experiment IDs, and the seven chart views. Simple already embeds the same seven-view shared chart.
 
 ## `/learn` — choice before action
 
 ```text
 Learn Kafka by following evidence
 One browser simulation. Choose how deeply you want to investigate.
-[Beginner: trace one order] [Medium: diagnose ownership] [High-level: weigh tradeoffs]
+[Simple: trace one order] [Medium: diagnose ownership] [High-level: weigh tradeoffs]
 [Resume last-used workspace]   (only for validated persisted or current-session choice)
 Already exploring? [Open current Flow] [Guide: Send/Read/Save] [Practice]
 ```
 
-Cards name the audience, one outcome and a clear link; no quiz score, gates, auto-redirect, or workflow replacement. With no valid last-used preference, optionally highlight Beginner as a *recommendation*, not `Resume Beginner`. Storage recovery notice should be readable and non-blocking. No client-only value is rendered as if server knew the saved choice.
+Cards name the audience, one outcome and a clear link; no quiz score, gates, auto-redirect, or workflow replacement. With no valid last-used preference, optionally highlight Simple as a *recommendation*, not `Resume Simple`. Storage recovery notice should be readable and non-blocking. No client-only value is rendered as if server knew the saved choice.
 
-## `/learn/beginner` — one order
+## `/learn/beginner` — Simple: one order
 
 ```text
-Learn / Beginner                         [Other workspaces]
+Learn / Simple                           [Other workspaces]
 Where does an order go, and what does Save mean?
 [Current shared workflow: actual stored/group/commit lag]
 1 Predict: Where will a sent record be stored? [Open existing Guide exercise]
@@ -46,7 +46,7 @@ Where does an order go, and what does Save mean?
 [Open current Flow] [Easy Practice] [Most common Practice]
 ```
 
-The first Beginner slice embeds the same shared Send example / Read record / Save progress component as `/guide`; it does not duplicate simulation actions. Entry and prediction remain passive. Prediction feedback appears only after the explicit Send action, and uses the actual resulting partition. Evidence names the real record ID/key, partition-local offset, assigned owner and application outcome; Read advances the read position without committing, and Save advances the group's committed next offset without removing the record. The keyed-ordering continuation now reuses only the stable `keyed-ordering` runner with captured evidence and explicit Run; a focused chart path remains planned. Keep concise definitions of partition, read position and committed next offset; advanced detail stays reachable deliberately.
+Simple embeds the same shared Send example / Read record / Save progress component as `/guide`; it does not duplicate simulation actions. Entry and prediction remain passive. Prediction feedback appears only after the explicit Send action, and uses the actual resulting partition. Evidence names the real record ID/key, partition-local offset, assigned owner and application outcome; Read advances the read position without committing, and Save advances the group's committed next offset without removing the record. The keyed-ordering lesson reuses only the stable `keyed-ordering` runner with captured evidence and explicit Run. The same shared Flow chart is embedded below the lessons with all seven accessible perspectives and a visible path to the current workflow; switching perspectives is passive. Keep concise definitions of partition, read position and committed next offset; advanced detail stays reachable deliberately.
 
 ## `/learn/medium` — diagnose a surprising outcome
 
@@ -75,7 +75,7 @@ First slice shows a truthful local snapshot and links to existing views/referenc
 
 ## Practice integration — planned later, no data duplication
 
-- Recommendations link to existing categories: Beginner → Easy / Most common; Medium → Middle / Hard / Situations; High-level → Hard / Extreme hard / Trick / Situations. `medium` workspace and `middle` quiz slug remain distinct.
+- Recommendations link to existing categories: Simple → Easy / Most common; Medium → Middle / Hard / Situations; High-level → Hard / Extreme hard / Trick / Situations. `medium` workspace and `middle` quiz slug remain distinct.
 - Later lesson-to-question links should target stable existing question IDs only after the question is reviewed; do not auto-answer or reset on route change. If a stable deep link does not exist, link the category rather than promise a question-specific destination.
 - Later wrong-answer work should explain the mistaken assumption using the exact selected and correct options; do not replace correct-answer explanations with generic encouragement. A later missed-question review reads saved answers, permits revisiting/changing one, and never alters the simulator.
 
@@ -93,4 +93,4 @@ At desktop, use a readable main column and optional adjacent current-state summa
 | Return to Flow/Guide/Practice | Link says destination and does not perform a simulator action | Existing header, theme and skip link remain reachable |
 | Later captured experiment | Announce newly captured result once; distinguish captured versus live | Tables scroll locally with labelled keyboard focus; motion never carries the only explanation |
 
-Check both light/dark styling, direct entry, backward navigation, corrupted/blocked preference storage, switching while playback is running, reload paused, `/guide`/`/practice` bookmarks, and `/customize` 404. Use [manual section 18](MANUAL_TEST_CHECKLIST.md#18-three-learning-modes--proposed) after code exists; documentation alone is not a visual pass.
+Check both light/dark styling, direct entry, backward navigation, corrupted/blocked preference storage, switching while playback is running, reload paused, `/guide`/`/practice` bookmarks, and `/customize` 404. Use [manual section 18](MANUAL_TEST_CHECKLIST.md#18-three-learning-modes--implementation-slice-browser-acceptance-pending) after code exists; documentation alone is not a visual pass.

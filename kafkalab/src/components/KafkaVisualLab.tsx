@@ -13,12 +13,18 @@ import { KafkaProcessCanvas } from "./KafkaProcessCanvas";
 import { LabIcon } from "./LabIcon";
 import "./flow-learning.css";
 
-export type KafkaVisualLabProps = { store?: KafkaLabStore; className?: string };
+export type KafkaVisualLabProps = {
+  store?: KafkaLabStore;
+  className?: string;
+  embedded?: boolean;
+  initialVariant?: ChartVariantId;
+  showChallenge?: boolean;
+};
 
-export function KafkaVisualLab({ store, className }: KafkaVisualLabProps) {
+export function KafkaVisualLab({ store, className, embedded = false, initialVariant = "flow", showChallenge = true }: KafkaVisualLabProps) {
   const { snapshot, actions, flowLayout } = useKafkaLab(store);
   const reducedMotion = useReducedMotion();
-  const [variant, setVariant] = useState<ChartVariantId>("flow");
+  const [variant, setVariant] = useState<ChartVariantId>(initialVariant);
   const [wholeSystem, setWholeSystem] = useState(false);
   const [selectedPartition, setSelectedPartition] = useState<number>();
   const [result, setResult] = useState<ExperimentResult>();
@@ -52,10 +58,14 @@ export function KafkaVisualLab({ store, className }: KafkaVisualLabProps) {
     selectVariant(CHART_VARIANTS[nextIndex].id, true);
   };
 
-  return (
-    <main id="main-content" className={`kl-workspace kl-learning-workspace ${sharedRuntime ? "" : "kl-learning-workspace--standalone"} ${className ?? ""}`}>
+  const classNames = `kl-workspace kl-learning-workspace ${embedded ? "kl-learning-chart-embedded" : ""} ${showChallenge ? "" : "kl-learning-workspace--no-challenge"} ${sharedRuntime ? "" : "kl-learning-workspace--standalone"} ${className ?? ""}`;
+  const chart = (
+    <>
       <div className="kl-workspace-bar">
-        <div className="kl-flow-question"><h1>{question.question}</h1><p>{question.hint}</p></div>
+        <div className="kl-flow-question">
+          {embedded ? <h2>{question.question}</h2> : <h1>{question.question}</h1>}
+          <p>{question.hint}</p>
+        </div>
         <div className="kl-toolbar" aria-label="Flow controls">
           <button className="kl-icon-button" type="button" onClick={() => { actions.reset(); setResult(undefined); setSelectedPartition(undefined); }} aria-label="Reset workflow" title="Reset workflow"><LabIcon name="reset" /></button>
           <button className="kl-button kl-button--red" type="button" onClick={() => snapshot.running ? actions.pause?.() : actions.start?.()}><LabIcon name={snapshot.running ? "pause" : "play"} /><span>{snapshot.running ? "Pause flow" : "Run flow"}</span></button>
@@ -94,12 +104,15 @@ export function KafkaVisualLab({ store, className }: KafkaVisualLabProps) {
         ))}
           </div>
         </div>
-        {sharedRuntime ? <aside className="kl-flow-challenge" aria-label="Interactive Kafka challenge">
+        {showChallenge && sharedRuntime ? <aside className="kl-flow-challenge" aria-label="Interactive Kafka challenge">
           <GuideExperiments compact initialExperiment="failure-retry-commit" onExperimentChange={selectExperiment} onResult={(next) => { setResult(next); setSelectedPartition(undefined); }} />
         </aside> : null}
       </div>
-    </main>
+    </>
   );
+  return embedded
+    ? <section aria-label="Shared Kafka chart" className={classNames}>{chart}</section>
+    : <main id="main-content" className={classNames}>{chart}</main>;
 }
 
 export { KafkaProcessCanvas } from "./KafkaProcessCanvas";

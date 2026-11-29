@@ -14,6 +14,11 @@ vi.mock("next/link", () => ({
   ),
 }));
 
+vi.mock("@/components/KafkaProcessCanvas", () => ({
+  KafkaProcessCanvas: ({ variant, panelId }: { variant: string; panelId: string }) => <div id={panelId} data-testid="chart-panel">{variant}</div>,
+}));
+vi.mock("@/hooks/useReducedMotion", () => ({ useReducedMotion: () => false }));
+
 describe("route workspace interactions with the real simulation store", () => {
   beforeEach(() => {
     vi.useFakeTimers();
@@ -71,13 +76,13 @@ describe("route workspace interactions with the real simulation store", () => {
     expect(screen.getByRole("button", { name: "Save progress" })).toBeDisabled();
   });
 
-  it("uses the same explicit one-record actions in Beginner after a passive prediction", () => {
+  it("uses the same explicit one-record actions in Simple after a passive prediction", () => {
     const actions = useKafkaStore.getState().actions;
     actions.produce({ key: null, value: "keep-current-work-until-send" });
     const beforePrediction = useKafkaStore.getState().snapshot;
     render(<BeginnerPage />);
 
-    expect(screen.getByRole("heading", { name: "Beginner workspace" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Simple workspace" })).toBeVisible();
     expect(screen.getByRole("group", { name: "Predict: where will this order be stored?" })).toBeVisible();
     expect(screen.queryByText(/Your prediction (matches|does not match)/)).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("radio", { name: "Partition 0" }));
@@ -119,7 +124,7 @@ describe("route workspace interactions with the real simulation store", () => {
     expect(screen.getByText("Committed next").parentElement).toHaveTextContent("Committed next1");
   });
 
-  it("reports a mismatching Beginner prediction only after the example is sent", () => {
+  it("reports a mismatching Simple prediction only after the example is sent", () => {
     const actualPartition = partitionForKey("order-7F3K9", 3);
     const wrongPrediction = actualPartition === 0 ? "another-partition" : "partition-0";
     render(<BeginnerPage />);

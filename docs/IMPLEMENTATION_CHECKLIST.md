@@ -1,8 +1,8 @@
 # Implementation Checklist
 
-## Current bounded workspace foundation (implementation underway)
+## Current three-mode workspace implementation slice
 
-Use [WORKSPACE_FOUNDATION_SLICE.md](WORKSPACE_FOUNDATION_SLICE.md), [LEARNING_MODES.md](LEARNING_MODES.md), the three linked curricula, [the 24-topic staged backlog](LEARNING_WORKSPACE_BACKLOG.md), [UI wireframes](LEARNING_WORKSPACE_UI.md) and [CODE_QUALITY_RULES.md](CODE_QUALITY_RULES.md). Phase 1 documented `/learn` + three workspace routes while preserving `/`, `/guide`, `/practice`, existing category URLs and one engine/store. The learner authorized **phase 2 only** for code: landing/routes, preference and passive shared-state/direct-entry tests, plus narrow Guide/Practice navigation regressions. Phase 3 remains bounded lesson, Flow, Guide, Practice, visual/accessibility and quality improvements; no 24-topic big-bang rewrite. Track current tests, lint, build, typecheck, fresh review and [foundation manual section 18](MANUAL_TEST_CHECKLIST.md#18-three-learning-modes--proposed) separately from future full learning checks.
+Use [WORKSPACE_FOUNDATION_SLICE.md](WORKSPACE_FOUNDATION_SLICE.md), [LEARNING_MODES.md](LEARNING_MODES.md), the three linked curricula, [the 24-topic staged backlog](LEARNING_WORKSPACE_BACKLOG.md), [UI wireframes](LEARNING_WORKSPACE_UI.md) and [CODE_QUALITY_RULES.md](CODE_QUALITY_RULES.md). The foundation preserved `/`, `/guide`, `/practice`, existing category URLs and one engine/store. The learner then authorized the active Simple/Medium/High-level journeys as sequential bounded work. Track tests, lint, build, typecheck, fresh review and [manual section 18](MANUAL_TEST_CHECKLIST.md#18-three-learning-modes--implementation-slice-browser-acceptance-pending) separately from remaining Practice/accessibility work; no 24-topic big-bang rewrite.
 
 This is the detailed version of the root [CHECKLIST.md](../CHECKLIST.md). Use it when working without Codex.
 
