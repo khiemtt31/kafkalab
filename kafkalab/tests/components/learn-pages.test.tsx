@@ -73,7 +73,13 @@ describe("learning route entry surfaces", () => {
       expect(within(workflow).getByText(/distance from each partition's saved \(committed\) next offset to its log end/)).toHaveTextContent("It does not prove processing success.");
       expect(screen.getByRole("link", { name: "Learn / All workspaces" })).toHaveAttribute("href", "/learn");
       expect(within(screen.getByRole("navigation", { name: "Recommended Practice sets" })).getAllByRole("link").map((link) => link.getAttribute("href"))).toContain(surface.practice);
-      expect(screen.queryByRole("button", { name: /Run challenge|Send example/ })).not.toBeInTheDocument();
+      if (surface.heading === "Beginner workspace") {
+        expect(screen.getByRole("button", { name: "Send example" })).toBeEnabled();
+        expect(screen.getByRole("button", { name: "Read record" })).toBeDisabled();
+        expect(screen.getByRole("button", { name: "Save progress" })).toBeDisabled();
+      } else {
+        expect(screen.queryByRole("button", { name: /Run challenge|Send example/ })).not.toBeInTheDocument();
+      }
       expect(useKafkaStore.getState().simulation).toBe(baseline.simulation);
       expect(useKafkaStore.getState().snapshot).toBe(baseline.snapshot);
       expect(useKafkaStore.getState().practiceProgress).toBe(baseline.practiceProgress);
@@ -105,11 +111,11 @@ describe("learning route entry surfaces", () => {
     localStorage.setItem(WORKSPACE_PREFERENCE_KEY, JSON.stringify({ version: 1, lastUsed: "middle" }));
     const landing = render(<LearnPage />);
     expect(screen.queryByRole("link", { name: /Resume/ })).not.toBeInTheDocument();
-    expect(screen.getByRole("status")).toHaveTextContent("Saved workspace choice was invalid");
+    expect(screen.getAllByRole("status").find((status) => status.textContent?.includes("Saved workspace choice was invalid"))).toBeInTheDocument();
     landing.unmount();
     render(<BeginnerPage />);
     expect(screen.getByRole("heading", { name: "Beginner workspace" })).toBeVisible();
-    expect(screen.getByRole("status")).toHaveTextContent("Saved workspace choice was invalid");
+    expect(screen.getAllByRole("status").find((status) => status.textContent?.includes("Saved workspace choice was invalid"))).toBeInTheDocument();
     expect(useWorkspacePreference.getState().lastUsed).toBe("beginner");
   });
 

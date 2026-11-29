@@ -4,7 +4,9 @@
 
 The local foundation passes automated checks and fresh independent re-review; browser/user acceptance and deployment remain pending. Full-mode criteria below are unverified future work, not acceptance evidence for the shipped app. See [LEARNING_MODES.md](LEARNING_MODES.md), the isolated [Beginner](BEGINNER_MODE.md), [Medium](MEDIUM_MODE.md) and [High-level](HIGH_LEVEL_MODE.md) contracts, and the [24-item staged backlog](LEARNING_WORKSPACE_BACKLOG.md).
 
-The first authorized code slice is [workspace foundation](WORKSPACE_FOUNDATION_SLICE.md): routes, header, last-used preference and honest entry surfaces. The full chart/lesson/Practice/visual improvements below remain future criteria; passing foundation tests alone cannot check them off.
+The [workspace foundation](WORKSPACE_FOUNDATION_SLICE.md) delivered routes, header, last-used preference and honest entry surfaces. The learner has since authorized implementing the full chart/lesson/Practice/visual criteria below as sequential bounded slices; passing foundation checks alone does not check off those criteria.
+
+Beginner's explicit shared Send/Read/Save steps 1–3 are implemented locally; root tests/typecheck/lint/build pass and fresh review has zero P0/P1/actionable P2. This advances (but does not complete) the full-workspace criteria; browser/user acceptance remains pending.
 
 ### Foundation slice — validate before claiming its engineering handoff
 

@@ -1,6 +1,6 @@
 # Workspace UI design — wireframes and interaction contract
 
-Status: **design for all four `/learn` screens; only the route/navigation foundation is authorized for the first implementation slice**. The complete teaching and Practice improvements remain planned in [LEARNING_WORKSPACE_BACKLOG.md](LEARNING_WORKSPACE_BACKLOG.md). [LEARNING_MODES.md](LEARNING_MODES.md) owns route, storage and shared-state semantics; the three mode curricula own Kafka lesson sequences.
+Status: **design for all four `/learn` screens; foundation and Beginner steps 1–3 are implemented locally, and the learner authorized the remaining rebuild as sequential bounded slices**. Browser acceptance and deployment are pending; full Medium/High-level curricula, Beginner keyed-ordering, and later Practice/chart improvements remain planned in [LEARNING_WORKSPACE_BACKLOG.md](LEARNING_WORKSPACE_BACKLOG.md). [LEARNING_MODES.md](LEARNING_MODES.md) owns route, storage and shared-state semantics; the three mode curricula own Kafka lesson sequences.
 
 ## Shared frame
 
@@ -17,7 +17,7 @@ The header stays reachable at 320px/390px without pushing the theme control out 
 
 ### First implementation slice versus full design
 
-The **first slice** creates accessible landing/workspace routes, header navigation, a validated last-used preference and concise distinct workspace entry surfaces with actual shared snapshot context and links to the *existing* Flow, Guide exercise and Practice. It must **not** claim the following future features are implemented: embedded mode-specific chart layouts, new lessons, wrong-answer analysis, missed-question review, advanced configuration, or persistent per-workspace mastery. Show the existing Guide/Flow/Practice as working actions rather than fake Run buttons.
+The **foundation slice** created accessible landing/workspace routes, header navigation, a validated last-used preference and concise distinct workspace entry surfaces with actual shared snapshot context. A subsequent **Beginner slice** embeds the Guide's shared one-record Send/Read/Save component with passive prediction and actual result feedback. Neither slice duplicates the engine, experiment runner, Guide action owner or quiz bank. Remaining mode-specific chart layouts/paths, Medium and High-level lessons, wrong-answer analysis, missed-question review, and further accessibility/visual work are authorized but not yet implemented. Persistent per-workspace mastery is not authorized. Show the existing Flow/Guide/Practice as working actions rather than fake Run buttons.
 
 The **later UI slices** may render the shared chart in each workspace, add the distinct prediction/evidence journeys below and upgrade Practice; they must reuse one engine/store, the five experiment IDs, and the seven chart views.
 
@@ -40,12 +40,12 @@ Learn / Beginner                         [Other workspaces]
 Where does an order go, and what does Save mean?
 [Current shared workflow: actual stored/group/commit lag]
 1 Predict: Where will a sent record be stored? [Open existing Guide exercise]
-2 Observe: After Send example, compare stored record and read next.
-3 Explain: Save progress moves the group checkpoint; record stays stored.
+2 Observe: Explicit Send → actual record ID/key/partition-local offset and prediction feedback.
+3 Read one → assigned owner, application outcome, read next. Save → committed next; record stays stored.
 [Open current Flow] [Easy Practice] [Most common Practice]
 ```
 
-First slice shows the genuine current workflow and a **link** to `/guide` for the existing Send example / Read record / Save progress controls, not a second implementation of them. Entering the route must not create an offset-0 record or claim a step is completed. Later interactive lesson work can share Guide components and focus the real chart on the record, but prediction alone remains passive. Keep concise definitions of partition, read position and committed next offset; advanced detail stays reachable deliberately.
+The first active Beginner slice embeds the same shared Send example / Read record / Save progress component as `/guide`; it does not duplicate simulation actions. Entry and prediction remain passive. Prediction feedback appears only after the explicit Send action, and uses the actual resulting partition. Evidence names the real record ID/key, partition-local offset, assigned owner and application outcome; Read advances the read position without committing, and Save advances the group's committed next offset without removing the record. The later keyed-ordering continuation and focused shared-chart path remain planned. Keep concise definitions of partition, read position and committed next offset; advanced detail stays reachable deliberately.
 
 ## `/learn/medium` — diagnose a surprising outcome
 

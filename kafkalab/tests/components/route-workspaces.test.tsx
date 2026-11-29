@@ -2,9 +2,11 @@ import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GuidePage } from "@/components/GuidePage";
+import BeginnerPage from "@/app/learn/beginner/page";
 import { PracticeHub } from "@/components/PracticeHub";
 import { useKafkaStore } from "@/store/kafka-store";
 import { useLearningProgress } from "@/learning/progress";
+import { partitionForKey } from "@/core/kafka/partitioner";
 
 vi.mock("next/link", () => ({
   default: ({ href, children, ...props }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string; children: ReactNode }) => (
@@ -59,7 +61,7 @@ describe("route workspace interactions with the real simulation store", () => {
     expect(snapshot.totalLag).toBe(0);
     expect(snapshot.partitions.reduce((sum, partition) => sum + (partition.committedOffset ?? 0), 0)).toBe(1);
     expect(screen.getByRole("button", { name: "Progress saved" })).toBeDisabled();
-    expect(screen.getByRole("status")).toHaveTextContent("You sent, read, and committed your first record");
+    expect(screen.getByRole("status")).toHaveTextContent("The record remains stored after Save");
     expect(screen.getByRole("link", { name: "See it on the canvas" })).toHaveAttribute("href", "/");
 
     fireEvent.click(screen.getByRole("button", { name: "Start fresh" }));
@@ -67,6 +69,67 @@ describe("route workspace interactions with the real simulation store", () => {
     expect(useKafkaStore.getState().snapshot.totalLag).toBe(1);
     expect(screen.getByRole("button", { name: "Read record" })).toBeEnabled();
     expect(screen.getByRole("button", { name: "Save progress" })).toBeDisabled();
+  });
+
+  it("uses the same explicit one-record actions in Beginner after a passive prediction", () => {
+    const actions = useKafkaStore.getState().actions;
+    actions.produce({ key: null, value: "keep-current-work-until-send" });
+    const beforePrediction = useKafkaStore.getState().snapshot;
+    render(<BeginnerPage />);
+
+    expect(screen.getByRole("heading", { name: "Beginner workspace" })).toBeVisible();
+    expect(screen.getByRole("group", { name: "Predict: where will this order be stored?" })).toBeVisible();
+    expect(screen.queryByText(/Your prediction (matches|does not match)/)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("radio", { name: "Partition 0" }));
+    expect(useKafkaStore.getState().snapshot).toBe(beforePrediction);
+    expect(useKafkaStore.getState().snapshot.messageCount).toBe(1);
+    expect(screen.getByRole("button", { name: "Read record" })).toBeDisabled();
+
+    fireEvent.click(screen.getByRole("button", { name: "Send example" }));
+    let snapshot = useKafkaStore.getState().snapshot;
+    const record = snapshot.partitions.flatMap((partition) => partition.messages)[0];
+    expect(snapshot.messageCount).toBe(1);
+    expect(record).toBeDefined();
+    expect(screen.getByText(record.id, { selector: "dd" })).toBeVisible();
+    expect(screen.getByText(record.key!, { selector: "dd" })).toBeVisible();
+    expect(screen.getByText(`Partition ${record.partition} · offset ${record.offset}`, { selector: "dd" })).toBeVisible();
+    expect(screen.getByText(
+      `Your prediction ${record.partition === 0 ? "matches" : "does not match"}: the order was stored in partition ${record.partition}.`,
+    )).toBeVisible();
+    expect(screen.getByText("Application outcome").parentElement).toHaveTextContent("Application outcomenot read");
+    expect(screen.getByText("Assigned owner").parentElement).toHaveTextContent(`Assigned owner${snapshot.partitions.find((candidate) => candidate.id === record.partition)?.assignedConsumerId}`);
+
+    fireEvent.click(screen.getByRole("button", { name: "Read record" }));
+    act(() => { vi.advanceTimersByTime(1000); });
+    snapshot = useKafkaStore.getState().snapshot;
+    expect(snapshot.running).toBe(false);
+    expect(snapshot.messageCount).toBe(1);
+    const partition = snapshot.partitions.find((candidate) => candidate.id === record.partition);
+    expect(partition?.currentOffset).toBe(1);
+    expect(partition?.committedOffset).toBe(0);
+    expect(screen.getByText("Application outcome").parentElement).toHaveTextContent("Application outcomesucceeded");
+    expect(screen.getByText("Read next").parentElement).toHaveTextContent("Read next1");
+    expect(screen.getByText("Committed next").parentElement).toHaveTextContent("Committed next0");
+
+    fireEvent.click(screen.getByRole("button", { name: "Save progress" }));
+    snapshot = useKafkaStore.getState().snapshot;
+    expect(snapshot.messageCount).toBe(1);
+    expect(snapshot.partitions.flatMap((candidate) => candidate.messages).some((message) => message.id === record.id)).toBe(true);
+    expect(snapshot.partitions.find((candidate) => candidate.id === record.partition)?.committedOffset).toBe(1);
+    expect(screen.getByText("Committed next").parentElement).toHaveTextContent("Committed next1");
+  });
+
+  it("reports a mismatching Beginner prediction only after the example is sent", () => {
+    const actualPartition = partitionForKey("order-7F3K9", 3);
+    const wrongPrediction = actualPartition === 0 ? "another-partition" : "partition-0";
+    render(<BeginnerPage />);
+    fireEvent.click(screen.getByRole("radio", {
+      name: wrongPrediction === "partition-0" ? "Partition 0" : "Another partition",
+    }));
+    expect(screen.queryByText(/Your prediction (matches|does not match)/)).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Send example" }));
+    expect(screen.getByText(`Your prediction does not match: the order was stored in partition ${actualPartition}.`)).toBeVisible();
   });
 
   it("does not mistake the reference workload for a completed beginner exercise", () => {

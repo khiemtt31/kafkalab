@@ -96,6 +96,10 @@
 .kl-first-record { margin-top: 37px; padding: 24px; border: 1px solid var(--kl-line); border-radius: 12px; background: var(--kl-surface); }
 .kl-first-record-heading h2 { margin: 8px 0; font-size: 23px; letter-spacing: -.5px; }
 .kl-first-record-heading > p { margin: 0; color: var(--kl-muted); font-size: 12px; line-height: 1.6; }
+.kl-first-record-prediction { display: flex; flex-wrap: wrap; gap: 12px 20px; margin: 18px 0 0; padding: 12px 14px; border: 1px solid var(--kl-line); border-radius: 7px; }
+.kl-first-record-prediction legend { padding: 0 5px; font-size: 12px; font-weight: 650; }
+.kl-first-record-prediction label { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; }
+.kl-first-record-prediction p { flex-basis: 100%; margin: 0; color: var(--kl-muted); font-size: 11px; line-height: 1.5; }
 .kl-first-record-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; margin: 22px 0; padding: 0; list-style: none; }
 .kl-first-record-steps li { display: grid; justify-items: start; gap: 8px; padding: 15px; border: 1px solid var(--kl-line); border-radius: 7px; background: var(--kl-surface-soft); }
 .kl-first-record-steps li[data-complete="true"] { border-color: var(--kl-accent-ink); }
@@ -104,7 +108,7 @@
 .kl-first-record-steps p { margin: 0 0 7px; color: var(--kl-muted); font-size: 11px; line-height: 1.5; }
 .kl-first-record-evidence { display: flex; flex-wrap: wrap; gap: 12px 35px; margin: 0 0 14px; }
 .kl-first-record-evidence dt { color: var(--kl-muted); font-size: 11px; }
-.kl-first-record-evidence dd { margin: 5px 0 0; font-size: 16px; font-weight: 650; }
+.kl-first-record-evidence dd { margin: 5px 0 0; font-size: 16px; font-weight: 650; overflow-wrap: anywhere; }
 .kl-first-record-status { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 10px; color: var(--kl-muted); font-size: 12px; line-height: 1.6; }
 .kl-first-record-status > a { display: inline-flex; align-items: center; gap: 6px; color: var(--kl-accent-ink); }
 .kl-learning-reading { margin-top: 36px; }

@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import Link from "next/link";
 import { useKafkaStore } from "@/store/kafka-store";
 import { useWorkspacePreference, type WorkspaceMode, workspaceModes } from "@/learning/workspace-preference";
+import { OneRecordExercise } from "./OneRecordExercise";
 import "./learn-pages.css";
 
 const modes = {
@@ -85,12 +86,8 @@ const practiceLinks: Record<WorkspaceMode, Array<{ href: string; label: string }
 function WorkspaceContent({ mode }: { mode: WorkspaceMode }) {
   if (mode === "beginner") return <section className="kl-learn-lesson" aria-labelledby="beginner-path">
     <h2 id="beginner-path">Trace one order</h2>
-    <ol>
-      <li><strong>Predict:</strong> Which partition will hold a sent order? <Link href="/guide">Open the existing Send example exercise</Link> to find out.</li>
-      <li><strong>Observe:</strong> Read record moves the next read position; the saved next offset stays put until Save progress.</li>
-      <li><strong>Explain:</strong> Saving a group checkpoint does not remove the stored record or prove an external business outcome.</li>
-    </ol>
-    <p>A partition is an ordered lane of records. Its offsets are local to that lane. The Guide controls perform this exercise; opening this workspace does not send a record.</p>
+    <p>A partition is an ordered log. Its offsets are local to that partition; a multi-partition topic has no single global order.</p>
+    <OneRecordExercise showPrediction />
   </section>;
   if (mode === "medium") return <section className="kl-learn-lesson" aria-labelledby="medium-investigation">
     <h2 id="medium-investigation">Investigate a surprising result</h2>
@@ -124,7 +121,7 @@ export function LearnWorkspace({ mode }: { mode: WorkspaceMode }) {
     <nav className="kl-learn-links" aria-label="Recommended Practice sets">
       {practiceLinks[mode].map(({ href, label }) => <Link href={href} key={href}>{label}</Link>)}
     </nav>
-    <p className="kl-learn-hint">These are entry questions, not a completed mode curriculum. Use the existing Flow, Guide and Practice for interactive evidence.</p>
+    <p className="kl-learn-hint">{mode === "beginner" ? "Steps 1–3 use the same one-record exercise as Guide. This is a focused first slice, not the complete Beginner curriculum." : "These are entry questions, not a completed mode curriculum. Use the existing Flow, Guide and Practice for interactive evidence."}</p>
     <ExistingDestinations />
     <nav className="kl-learn-links" aria-label="Other workspaces">
       {workspaceModes.filter((candidate) => candidate !== mode).map((candidate) => <Link href={`/learn/${candidate}`} key={candidate}>Switch to {modes[candidate].name}</Link>)}

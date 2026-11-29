@@ -1,6 +1,6 @@
 # Three learning workspaces — foundation and proposed curricula
 
-Status: **the local `/learn` route/navigation foundation is `READY_FOR_MANUAL_TEST` after automated checks and fresh re-review; browser/user acceptance and deployment remain pending**. The full curricula and later UI/Practice improvements remain proposals. Existing Flow `/`, Guide `/guide` and Practice `/practice` remain in place; the bounded [foundation slice](WORKSPACE_FOUNDATION_SLICE.md) does not replace the [Flow/Guide contract](FLOW_GUIDE_LEARNING_REDESIGN.md).
+Status: **the local route/navigation foundation and Beginner Send/Read/Save steps 1–3 are `READY_FOR_MANUAL_TEST`** after 232 passing tests, typecheck/lint/build, and fresh review with zero P0/P1/actionable P2. Browser/user acceptance and deployment remain pending. Medium/High-level active curricula, Beginner keyed ordering, and later UI/Practice improvements remain staged. Existing Flow `/`, Guide `/guide` and Practice `/practice` remain in place; the bounded [foundation slice](WORKSPACE_FOUNDATION_SLICE.md) does not replace the [Flow/Guide contract](FLOW_GUIDE_LEARNING_REDESIGN.md).
 
 ## Decisions from learner QA
 
@@ -8,7 +8,7 @@ Status: **the local `/learn` route/navigation foundation is `READY_FOR_MANUAL_TE
 - Add a **mode landing page at `/learn`**, with direct routes `/learn/beginner`, `/learn/medium`, `/learn/high-level`. Keep `/` as Flow and `/guide` working with its one-record exercise. Preserve `/practice` and all seven existing quiz category URLs. `/customize` continues to return 404.
 - Keep **one shared Kafka simulation**, not one copy per workspace. Entering `/learn` or switching workspaces changes teaching/navigation only. Current records, group/partition positions, playback state, quiz answers and theme survive navigation. A reload still restores playback paused.
 - The learner selected **all 24 improvement topics**. [LEARNING_WORKSPACE_BACKLOG.md](LEARNING_WORKSPACE_BACKLOG.md) records them and their phased ownership; this first documentation phase defines architecture and learning paths, not 24 simultaneous UI implementations.
-- The next six choices were all selected: text wireframes, three workspace UI specifications, mobile/accessibility design, Practice integration design, and **only** the first bounded route/navigation code slice. [LEARNING_WORKSPACE_UI.md](LEARNING_WORKSPACE_UI.md) separates later design from the authorized [foundation implementation](WORKSPACE_FOUNDATION_SLICE.md).
+- The next six choices were all selected: text wireframes, three workspace UI specifications, mobile/accessibility design, Practice integration design, and an initial bounded route/navigation slice. The learner has since authorized continuing the complete rebuild in sequential bounded slices. [LEARNING_WORKSPACE_UI.md](LEARNING_WORKSPACE_UI.md) distinguishes delivered foundation and Beginner steps 1–3 from remaining design/implementation work.
 
 ## Route contract and migration
 
@@ -17,7 +17,7 @@ Status: **the local `/learn` route/navigation foundation is `READY_FOR_MANUAL_TE
 | `/` | Question-led Flow | Still the same shared Flow workspace and URL; new Learn navigation points to `/learn` |
 | `/guide` | Active lesson plus Send/Read/Save | Still works, including bookmarked URLs and the original exercise; Beginner links to the same exercise/action, not a second Kafka model |
 | `/learn` | Landing with three choices, honest shared state, optional validated Resume and links to existing surfaces | Expand only in a separately scoped slice |
-| `/learn/beginner` | Entry question and steps linking to the existing Guide exercise | Interactive one-record journey; [Beginner contract](BEGINNER_MODE.md) |
+| `/learn/beginner` | Shared interactive Send/Read/Save exercise with passive prediction; actual record identity, assigned owner, application outcome and separate positions | Continue with keyed-ordering and a focused shared-chart path; [Beginner contract](BEGINNER_MODE.md) |
 | `/learn/medium` | Diagnostic entry question and links to Flow/Guide and existing Practice sets | Ownership, lag and delivery cases; [Medium contract](MEDIUM_MODE.md) |
 | `/learn/high-level` | Evidence/limits entry question and links to existing cases | Deeper design tradeoffs and replication boundaries; [High-level contract](HIGH_LEVEL_MODE.md) |
 | `/practice` and `/practice/{category}` | Hub and seven fixed categories | Unchanged destinations, questions, answers, IDs and URLs; workspaces recommend existing categories rather than cloning them |
@@ -51,5 +51,5 @@ Use native links for routes and native buttons for actions, clear focus order/vi
 
 1. **Phase 1: architecture and paths (docs):** align this contract, the three isolated curricula, stories/criteria, route migration and the 24-topic backlog. This phase alone has no runtime acceptance claim.
 2. **Phase 2: authorized workspace foundation:** add routes, landing, validated preference and shared-state/direct-entry checks under [WORKSPACE_FOUNDATION_SLICE.md](WORKSPACE_FOUNDATION_SLICE.md). Keep old URLs working; do not call the full learning paths implemented from this shell.
-3. **Phase 3: later teaching, design and usability:** distinct active workspace journeys; Flow, Guide, Practice, mobile, accessibility and maintainability improvements in bounded slices from the backlog, not one broad rewrite.
+3. **Phase 3: active rebuild authorized:** implement distinct workspace journeys and the selected Flow, Guide, Practice, mobile, accessibility and maintainability improvements in sequential bounded slices from the backlog, not one broad rewrite. The learner authorized continuing through the full agreed workspace criteria; each slice still needs its own checks and review.
 4. **Each implementation slice:** relevant tests, typecheck, lint, build, diff inspection, fresh review and applicable [manual mode checks](MANUAL_TEST_CHECKLIST.md#18-three-learning-modes--proposed). Manual acceptance and `READY_FOR_MANUAL_TEST` are not established by this document.

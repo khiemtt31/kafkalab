@@ -2,12 +2,21 @@
 
 ## Current slice — `/learn` foundation and workspace UI design
 
-status: `READY_FOR_MANUAL_TEST` — local foundation only; automated checks and fresh independent re-review pass; browser checks, user acceptance and deployment pending.
+status: `IN_PROGRESS` — foundation committed `d764ee1`; Beginner Send/Read/Save steps 1–3 implemented locally; automated checks and fresh review pass, browser acceptance pending; later curricula are underway.
 
 - [x] Requirements QA bounded the request: document all four screen wireframes, distinct curricula, mobile/accessibility and future Practice integration; implement only four routes, header/navigation, last-used preference and honest shared-state entry surfaces. See [foundation contract](docs/WORKSPACE_FOUNDATION_SLICE.md), [UI design](docs/LEARNING_WORKSPACE_UI.md) and [24-topic backlog](docs/LEARNING_WORKSPACE_BACKLOG.md).
 - [x] Implement shell/routes, validated independent preference, direct-URL behavior, passive navigation, Guide and Practice entry regressions, and responsive theme-aware entry surfaces without forking simulator/quiz/experiments.
 - [x] Final root rerun after Guide race and commit-lag wording fixes: `npm test` **21 files / 230 tests passed**, `npm run lint` passed, `npm run build` passed (all four static `/learn` routes), `npm run typecheck` passed; `git diff --check` passed. Fresh independent [review and re-review](.agents/review/LEARNING_WORKSPACE_FOUNDATION_REVIEW.md) report zero P0/P1 and zero remaining actionable P2.
 - [ ] Complete applicable [section 18 foundation manual checks](docs/MANUAL_TEST_CHECKLIST.md#18-three-learning-modes--proposed). Full lesson/chart/Practice redesign checks remain pending until separately implemented.
+
+### First active curriculum slice — Beginner steps 1–3
+
+- [x] Share one Send/Read/Save exercise component between Guide and Beginner; keep prediction passive and replacement explicit.
+- [x] Display live record ID, key, partition-local offset, read-next and committed-next; saving retains the stored record.
+- [x] Final root gate after prediction-feedback coverage: 21 test files / 232 tests, lint, build, typecheck and diff check pass.
+- [x] Fresh independent [review](.agents/review/BEGINNER_ONE_RECORD_REVIEW.md): zero P0/P1/actionable P2.
+- [ ] Targeted browser/manual evidence; user acceptance remains pending.
+- [ ] Beginner keyed-ordering continuation; then Medium, High-level, Practice, chart, accessibility and remaining backlog slices as listed in the roadmap. All require bounded scope and fresh verification.
 
 The earlier documentation-only proposal and historical build/release evidence below do not certify this implementation slice. Do not call the full three-workspace learning experience complete from foundation routes.
 
@@ -117,7 +126,7 @@ Exact evidence, screenshots, remaining limitations, and repair files: [UI_REDESI
 2. For a later **full teaching** slice, first read [docs/LEARNING_MODES.md](docs/LEARNING_MODES.md), only the affected curriculum, its stories/criteria and [docs/CODE_QUALITY_RULES.md](docs/CODE_QUALITY_RULES.md). The local route/navigation foundation already exists; mode selection must not change the shared simulation or Practice answers.
 3. Keep Kafka semantics in `kafkalab/src/core/kafka`, state adaptation in `kafkalab/src/store`, and display behavior in `kafkalab/src/components`. For an implementation slice, run current relevant tests, lint, build and typecheck (build first on a fresh checkout), inspect the diff, obtain fresh review, then run [manual section 18](docs/MANUAL_TEST_CHECKLIST.md#18-three-learning-modes--proposed). Do not reuse older test/browser evidence.
 4. Do not assume a server is still running merely because a historical handoff said so. If a local preview is needed, follow [kafkalab/README.md](kafkalab/README.md) and avoid concurrent dev/production listeners on port 3000.
-5. `COMPLETE` for an implementation requires the current automated gate **and** user manual acceptance. The separately requested foundation is `READY_FOR_MANUAL_TEST` locally; browser/user acceptance remains pending, and full mode curricula still require separately approved implementation slices.
+5. `COMPLETE` for the current foundation requires the current automated gate **and** user manual acceptance. The foundation is `READY_FOR_MANUAL_TEST` locally; browser/user acceptance remains pending. The learner has authorized continuing the full rebuild through sequential bounded slices; each slice needs current verification, fresh review and applicable manual evidence before it is considered done.
 
 ## 0. Foundation
 
