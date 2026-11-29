@@ -1,6 +1,6 @@
 # Project Specification
 
-> **Current behavior versus future design:** This file describes the shipped local-first Flow/Guide/Practice app. The proposed three-level learning experience is specified separately in [LEARNING_MODES.md](LEARNING_MODES.md) and its three isolated mode documents. No mode selector, mode routes or mode preference is implemented yet. For future work apply [CODE_QUALITY_RULES.md](CODE_QUALITY_RULES.md); neither proposal changes the current route or simulator contract by itself.
+> **Local foundation versus future teaching:** This file describes Flow `/`, Guide `/guide` and Practice `/practice`. The [three-workspace architecture](LEARNING_MODES.md) now has `/learn` and `/learn/{beginner,medium,high-level}` **entry routes** and an independent last-used preference in local source; automated checks and fresh review pass but browser/user acceptance remains pending, and this work is not deployed. The three isolated curricula specify future teaching paths, not different Kafka models. Full lessons and the [24-item QA backlog](LEARNING_WORKSPACE_BACKLOG.md) remain planned under [CODE_QUALITY_RULES.md](CODE_QUALITY_RULES.md).
 
 ## Product goal
 
@@ -14,9 +14,11 @@ Follow [FLOW_GUIDE_LEARNING_REDESIGN.md](FLOW_GUIDE_LEARNING_REDESIGN.md). Flow 
 
 ```text
 Next.js route shell
-  ├── /        → tabbed process-flow canvas
-  └── /guide   → beginner walkthrough
-  └── /practice → quiz category hub and category quizzes
+  ├── /                  → tabbed process-flow canvas
+  ├── /learn             → three learning workspace choices
+  ├── /learn/{mode}      → entry question + shared state + links
+  ├── /guide             → guided exercises
+  └── /practice          → quiz category hub and category quizzes
         ↓
 Zustand state adapter
         ↓

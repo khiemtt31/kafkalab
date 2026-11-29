@@ -11,6 +11,7 @@ import { useEffect, useState } from "react";
 
 const destinations = [
   { href: "/", label: "Flow", icon: "flow" },
+  { href: "/learn", label: "Learn", icon: "layers" },
   { href: "/guide", label: "Guide", icon: "book" },
   { href: "/practice", label: "Practice", icon: "check" },
 ] as const;
@@ -51,7 +52,7 @@ export function LabAppShell({ children }: { children: ReactNode }) {
       <header className="kl-header">
         <Link href="/" className="kl-brand" aria-label="Kafka Lab home"><span className="kl-brand-mark"><LabIcon name="flow" /></span><span>kafka<span className="kl-brand-light">lab</span><span className="kl-brand-dot">.</span></span></Link>
         <nav className="kl-main-nav" aria-label="Main navigation">
-          {destinations.map((destination) => <Link key={destination.href} href={destination.href} aria-current={pathname === destination.href || (destination.href === "/practice" && pathname.startsWith("/practice/")) ? "page" : undefined}><LabIcon name={destination.icon} /><span>{destination.label}</span></Link>)}
+          {destinations.map((destination) => <Link key={destination.href} href={destination.href} aria-current={pathname === destination.href || (destination.href === "/learn" && pathname.startsWith("/learn/")) || (destination.href === "/practice" && pathname.startsWith("/practice/")) ? "page" : undefined}><LabIcon name={destination.icon} /><span>{destination.label}</span></Link>)}
         </nav>
         <ThemeToggle />
       </header>

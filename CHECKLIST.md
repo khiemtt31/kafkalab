@@ -1,17 +1,29 @@
 # Build Checklist
 
-## Proposed next work — three learning modes (documentation-only)
+## Current slice — `/learn` foundation and workspace UI design
+
+status: `READY_FOR_MANUAL_TEST` — local foundation only; automated checks and fresh independent re-review pass; browser checks, user acceptance and deployment pending.
+
+- [x] Requirements QA bounded the request: document all four screen wireframes, distinct curricula, mobile/accessibility and future Practice integration; implement only four routes, header/navigation, last-used preference and honest shared-state entry surfaces. See [foundation contract](docs/WORKSPACE_FOUNDATION_SLICE.md), [UI design](docs/LEARNING_WORKSPACE_UI.md) and [24-topic backlog](docs/LEARNING_WORKSPACE_BACKLOG.md).
+- [x] Implement shell/routes, validated independent preference, direct-URL behavior, passive navigation, Guide and Practice entry regressions, and responsive theme-aware entry surfaces without forking simulator/quiz/experiments.
+- [x] Final root rerun after Guide race and commit-lag wording fixes: `npm test` **21 files / 230 tests passed**, `npm run lint` passed, `npm run build` passed (all four static `/learn` routes), `npm run typecheck` passed; `git diff --check` passed. Fresh independent [review and re-review](.agents/review/LEARNING_WORKSPACE_FOUNDATION_REVIEW.md) report zero P0/P1 and zero remaining actionable P2.
+- [ ] Complete applicable [section 18 foundation manual checks](docs/MANUAL_TEST_CHECKLIST.md#18-three-learning-modes--proposed). Full lesson/chart/Practice redesign checks remain pending until separately implemented.
+
+The earlier documentation-only proposal and historical build/release evidence below do not certify this implementation slice. Do not call the full three-workspace learning experience complete from foundation routes.
+
+## Historical planning — three learning workspaces (documentation-only phase)
 
 status: `PROPOSED` for modes; current release and existing Flow/Guide manual acceptance below remain separate.
 
-- [x] Specify one shared [mode contract](docs/LEARNING_MODES.md), isolated [Beginner](docs/BEGINNER_MODE.md), [Medium](docs/MEDIUM_MODE.md) and [High-level](docs/HIGH_LEVEL_MODE.md) curricula, and [concrete code-quality rules](docs/CODE_QUALITY_RULES.md).
+- [x] Specify one shared [workspace contract](docs/LEARNING_MODES.md), isolated [Beginner](docs/BEGINNER_MODE.md), [Medium](docs/MEDIUM_MODE.md) and [High-level](docs/HIGH_LEVEL_MODE.md) curricula, and [concrete code-quality rules](docs/CODE_QUALITY_RULES.md).
 - [x] Cross-link proposed stories, acceptance criteria, roadmap, specification, agent routing and skills without changing current routes, simulator or quiz banks.
 - [x] Docs-only static review: `git diff --check` passed; a local Markdown-link check found 0 missing relative targets among 29 changed Markdown files. This is not a runtime or external-URL check.
 - [x] Fresh read-only documentation review identified one contradictory action rule and two stale handoff/status notes; all three were corrected in `docs/LEARNING_MODES.md`, this checklist and `docs/KAFKA_KNOWLEDGE_AUDIT.md`. No runtime review was claimed.
-- [ ] Implement a mode selector, mode preference and teaching adaptations **only if separately requested**; then run relevant tests, typecheck, lint, build, diff inspection and fresh review.
+- [x] New QA architecture/path slice: proposed `/learn` landing and three workspace routes, existing `/` and `/guide` retained, one shared workflow, and [all 24 selected topics staged](docs/LEARNING_WORKSPACE_BACKLOG.md). Docs-only `git diff --check` passed; 18 changed Markdown files had 0 missing relative link targets. Read-only review found two P2 ambiguities (last-used preference update and Beginner's explicit Send); both were clarified in the shared/curriculum contracts and proposed criteria. No app routes or runtime behavior changed.
+- [x] Bounded landing/routes/preference foundation was separately requested and implemented; full teaching adaptations still require later authorization and verification.
 - [ ] Run [manual section 18](docs/MANUAL_TEST_CHECKLIST.md#18-three-learning-modes--proposed) and obtain user acceptance of the implemented modes. No current documentation review constitutes runtime or manual proof.
 
-Application tests, typecheck, lint, build, browser/manual checks and deployment were **NOT RUN** for this design slice. Application code, tests and dependencies are out of scope.
+Application tests, typecheck, lint, build, browser/manual checks and deployment were **NOT RUN** during this earlier documentation-only planning phase. See the newer foundation handoff above for current automated results; manual checks and deployment remain pending.
 
 Check items in order. Do not start a later milestone while an earlier milestone has failing automated checks.
 
@@ -102,10 +114,10 @@ Exact evidence, screenshots, remaining limitations, and repair files: [UI_REDESI
 ## Continue from the current contract
 
 1. For existing app acceptance, read [docs/FLOW_GUIDE_LEARNING_REDESIGN.md](docs/FLOW_GUIDE_LEARNING_REDESIGN.md) and perform [manual section 17](docs/MANUAL_TEST_CHECKLIST.md#17-flow-and-guide-learning-redesign--current-slice); record user pass/fail evidence. The historical theme/dialog handoff above and section 15 do not govern current verification.
-2. For a later mode implementation, first read [docs/LEARNING_MODES.md](docs/LEARNING_MODES.md), only the affected curriculum, proposed stories/criteria and [docs/CODE_QUALITY_RULES.md](docs/CODE_QUALITY_RULES.md). Mode selection must not change the shared simulation or Practice answers.
+2. For a later **full teaching** slice, first read [docs/LEARNING_MODES.md](docs/LEARNING_MODES.md), only the affected curriculum, its stories/criteria and [docs/CODE_QUALITY_RULES.md](docs/CODE_QUALITY_RULES.md). The local route/navigation foundation already exists; mode selection must not change the shared simulation or Practice answers.
 3. Keep Kafka semantics in `kafkalab/src/core/kafka`, state adaptation in `kafkalab/src/store`, and display behavior in `kafkalab/src/components`. For an implementation slice, run current relevant tests, lint, build and typecheck (build first on a fresh checkout), inspect the diff, obtain fresh review, then run [manual section 18](docs/MANUAL_TEST_CHECKLIST.md#18-three-learning-modes--proposed). Do not reuse older test/browser evidence.
 4. Do not assume a server is still running merely because a historical handoff said so. If a local preview is needed, follow [kafkalab/README.md](kafkalab/README.md) and avoid concurrent dev/production listeners on port 3000.
-5. `COMPLETE` for an implementation requires the current automated gate **and** user manual acceptance. The mode proposal remains `PROPOSED` until a separately requested implementation is delivered.
+5. `COMPLETE` for an implementation requires the current automated gate **and** user manual acceptance. The separately requested foundation is `READY_FOR_MANUAL_TEST` locally; browser/user acceptance remains pending, and full mode curricula still require separately approved implementation slices.
 
 ## 0. Foundation
 

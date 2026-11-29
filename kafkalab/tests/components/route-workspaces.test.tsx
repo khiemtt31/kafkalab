@@ -2,6 +2,7 @@ import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GuidePage } from "@/components/GuidePage";
+import { PracticeHub } from "@/components/PracticeHub";
 import { useKafkaStore } from "@/store/kafka-store";
 import { useLearningProgress } from "@/learning/progress";
 
@@ -78,6 +79,51 @@ describe("route workspace interactions with the real simulation store", () => {
     fireEvent.click(screen.getByRole("button", { name: "Send example" }));
     expect(useKafkaStore.getState().snapshot.messageCount).toBe(1);
     expect(screen.getByRole("button", { name: "Read record" })).toBeEnabled();
+  });
+
+  it("does not stop an already running one-record exercise merely by entering Guide", () => {
+    const actions = useKafkaStore.getState().actions;
+    actions.reset();
+    const worker = useKafkaStore.getState().snapshot.consumers[0];
+    actions.setConsumerAutoCommit?.(worker.id, false);
+    actions.produce({ key: "order-7F3K9", value: "order-created" });
+    actions.startReading?.();
+    act(() => { vi.advanceTimersByTime(200); });
+    expect(useKafkaStore.getState().snapshot.partitions.some((partition) => (partition.currentOffset ?? 0) > 0)).toBe(true);
+    expect(useKafkaStore.getState().snapshot.running).toBe(true);
+    render(<GuidePage />);
+    expect(useKafkaStore.getState().snapshot.running).toBe(true);
+  });
+
+  it("finishes the explicit one-record Read after Guide unmounts, then stops playback", () => {
+    const view = render(<GuidePage />);
+    fireEvent.click(screen.getByRole("button", { name: "Send example" }));
+    const before = useKafkaStore.getState().snapshot;
+    fireEvent.click(screen.getByRole("button", { name: "Read record" }));
+    expect(useKafkaStore.getState().snapshot.running).toBe(true);
+    view.unmount();
+
+    act(() => { vi.advanceTimersByTime(1000); });
+    const after = useKafkaStore.getState().snapshot;
+    expect(after.running).toBe(false);
+    expect(after.producerRunning).toBe(false);
+    expect(after.messageCount).toBe(1);
+    expect(after.partitions.reduce((sum, partition) => sum + (partition.currentOffset ?? 0), 0)).toBe(1);
+    expect(after.partitions.reduce((sum, partition) => sum + (partition.committedOffset ?? 0), 0)).toBe(0);
+    expect(after.totalLag).toBe(1);
+    expect(after.partitions.flatMap((partition) => partition.messages).map((message) => message.id))
+      .toEqual(before.partitions.flatMap((partition) => partition.messages).map((message) => message.id));
+    act(() => { vi.advanceTimersByTime(1000); });
+    expect(useKafkaStore.getState().snapshot).toBe(after);
+  });
+
+  it("opens Practice hub without choosing a category or changing saved answers", () => {
+    useKafkaStore.setState({ practiceProgress: { selectedCategory: null, currentQuestion: {}, answers: { easy: { "easy-1": "a" } } } });
+    const before = useKafkaStore.getState().practiceProgress;
+    render(<PracticeHub />);
+    expect(screen.getByRole("link", { name: /Easy/ })).toHaveAttribute("href", "/practice/easy");
+    expect(useKafkaStore.getState().practiceProgress).toBe(before);
+    expect(useKafkaStore.getState().practiceProgress.selectedCategory).toBeNull();
   });
 
   it("keeps production learning sections collapsed until opened", () => {

@@ -1,8 +1,10 @@
 # Roadmap
 
-## Proposed next slice: three learning modes — documentation only
+## Local foundation: three learning workspaces — ready for manual testing
 
-Plan a Beginner, Medium and High-level instructional layer over the existing Flow/Guide/Practice experience. See [LEARNING_MODES.md](LEARNING_MODES.md) for the shared contract and the separate [Beginner](BEGINNER_MODE.md), [Medium](MEDIUM_MODE.md) and [High-level](HIGH_LEVEL_MODE.md) curricula. This is **not implemented**: no mode selector, new mode routes, preference storage or mode-specific runtime exists yet. Follow [CODE_QUALITY_RULES.md](CODE_QUALITY_RULES.md) to avoid parallel simulator implementations and unnecessary refactors. Do not mark delivery or manual acceptance until separate implementation and verification are completed.
+The local app now has `/learn` and three distinct [Beginner](BEGINNER_MODE.md), [Medium](MEDIUM_MODE.md) and [High-level](HIGH_LEVEL_MODE.md) **entry routes**, preserving current `/`, `/guide` and Practice URLs and one shared simulator. [LEARNING_MODES.md](LEARNING_MODES.md) is the route/state contract; [LEARNING_WORKSPACE_BACKLOG.md](LEARNING_WORKSPACE_BACKLOG.md) stages all 24 requested improvements. Phase 1 documented architecture/paths; phase 2 implemented the bounded landing/navigation/last-used preference and passive-route regressions. Later phases add active teaching/visual/Practice improvements in separately approved slices. Local automated checks and fresh re-review pass; browser/user acceptance is pending; **this is not deployed**. Follow [CODE_QUALITY_RULES.md](CODE_QUALITY_RULES.md) to avoid parallel simulator implementations and unnecessary refactors.
+
+The learner subsequently selected all six next-step choices: [wireframes and detailed UI design](LEARNING_WORKSPACE_UI.md) plus authorization for the **bounded [foundation slice](WORKSPACE_FOUNDATION_SLICE.md)** (landing, routes, navigation and last-used preference only). The full 24-topic backlog is still staged; do not conflate foundation with finished learning workspaces.
 
 ## Current UI slice: Flow and Guide learning redesign
 

@@ -1,14 +1,26 @@
 # Acceptance Criteria
 
-## Proposed future slice: three learning modes — NOT IMPLEMENTED
+## Three learning modes — local foundation, full curricula not implemented
 
-The following criteria are unverified future work, not acceptance evidence for the shipped app. See [LEARNING_MODES.md](LEARNING_MODES.md) and the isolated [Beginner](BEGINNER_MODE.md), [Medium](MEDIUM_MODE.md) and [High-level](HIGH_LEVEL_MODE.md) contracts.
+The local foundation passes automated checks and fresh independent re-review; browser/user acceptance and deployment remain pending. Full-mode criteria below are unverified future work, not acceptance evidence for the shipped app. See [LEARNING_MODES.md](LEARNING_MODES.md), the isolated [Beginner](BEGINNER_MODE.md), [Medium](MEDIUM_MODE.md) and [High-level](HIGH_LEVEL_MODE.md) contracts, and the [24-item staged backlog](LEARNING_WORKSPACE_BACKLOG.md).
 
-- [ ] A single accessible selector exposes exactly Beginner, Medium and High-level in Flow and Guide without replacing `/`, `/guide`, `/practice` or the seven category URLs.
-- [ ] Switching modes changes instructional focus and content only; it never runs a scenario, resets or mutates records, positions, attempts, assignments, quiz answers or theme.
+The first authorized code slice is [workspace foundation](WORKSPACE_FOUNDATION_SLICE.md): routes, header, last-used preference and honest entry surfaces. The full chart/lesson/Practice/visual improvements below remain future criteria; passing foundation tests alone cannot check them off.
+
+### Foundation slice — validate before claiming its engineering handoff
+
+- [ ] Four exact `/learn` routes exist with distinct honest entry content, breadcrumb/landing/Flow/Guide/Practice links, accessible header Learn link and existing routes intact (`/customize` still 404).
+- [ ] Navigation to landing/workspaces and existing Guide/Practice routes cannot by itself mutate simulation/playback or Practice selection/answers; the Guide's deliberate Read action still pauses after its one sample. Direct workspace URLs win over a saved preference.
+- [ ] Last-used choice is independently versioned/validated, updated on workspace entry after hydration and recovered in memory when storage is malformed/unavailable/quota-blocked. No preference or reset action alters simulation, quiz answers, learning participation or theme.
+- [ ] Honest current-workflow summary and links use actual snapshot values; phase-3 charts, experiments and Practice enhancements are not presented as shipped.
+- [x] Focused tests, typecheck, lint, build, diff review and fresh independent [re-review](../.agents/review/LEARNING_WORKSPACE_FOUNDATION_REVIEW.md) are recorded; foundation is `READY_FOR_MANUAL_TEST`. Exact [foundation checks in section 18](MANUAL_TEST_CHECKLIST.md#18-three-learning-modes--proposed) remain pending; user acceptance is required for `COMPLETE`. Remaining full-workspace checks stay pending.
+
+### Full-workspace criteria — later slices, not part of foundation
+
+- [ ] Each workspace evolves beyond its foundation entry screen into the distinct active learning path defined by its mode curriculum without breaking foundation routes.
+- [ ] Switching workspaces or opening the landing is passive; it never starts/stops playback, runs a scenario, resets or mutates records, positions, attempts, assignments, quiz answers or theme. The same in-app shared simulation is visible in all three workspaces; reload always restores it paused.
 - [ ] Beginner focuses a real path and supports send/read/save; Medium uses real ownership/lag/replay/failure evidence; High-level frames broker, delivery and design tradeoffs without inventing advanced controls or external effects.
-- [ ] All modes preserve the seven chart perspectives, five stable experiment IDs, the Guide one-record exercise and all 350 Practice questions. Quiz category `middle` is not renamed to `medium`.
-- [ ] Mode preference has its own versioned, validated, recoverable browser storage; existing saved workflows remain paused on reload. Selecting or restoring a mode never silently replaces the paused 24-record reference fixture or treats captured results as live evidence.
+- [ ] Every workspace makes all seven shared chart perspectives reachable and reuses five stable experiment IDs; the Guide one-record exercise and all 350 Practice questions remain available without duplicated engines/banks. Quiz category `middle` is not renamed to `medium`.
+- [ ] The last-used workspace preference has its own versioned, validated, recoverable browser storage; every workspace entry (direct URL, Resume or in-app link) updates it after hydration, while visits to landing/Flow/Guide/Practice do not. A direct URL wins over a conflicting preference and landing does not auto-redirect. Existing saved workflows remain paused on reload. Navigation never silently replaces the paused 24-record reference fixture or treats captured results as live evidence; existing experiment participation stays global by stable ID.
 - [ ] Keyboard, small-screen, light/dark and reduced-motion access work in each mode; essential evidence is not gated by score, animation, color or hover.
 - [ ] Kafka accuracy and explicit simplifications are preserved; docs and changed code satisfy [CODE_QUALITY_RULES.md](CODE_QUALITY_RULES.md), focused tests and current engineering gates. Manual evidence uses [section 18](MANUAL_TEST_CHECKLIST.md#18-three-learning-modes--proposed); no readiness claim is made from documentation alone.
 

@@ -372,7 +372,7 @@ a { color: inherit; }
   .kl-header { height: 104px; grid-template-columns: 1fr auto; grid-template-rows: 45px 49px; padding: 5px 16px; gap: 0; }
   .kl-brand { font-size: 20px; }
   .kl-brand-mark { width: 27px; height: 27px; }
-  .kl-main-nav { grid-row: 2; grid-column: 1 / -1; justify-self: center; }
+  .kl-main-nav { grid-row: 2; grid-column: 1 / -1; justify-self: center; max-width: 100%; overflow-x: auto; }
   .kl-main-nav a { padding: 7px 10px; font-size: 12px; }
   .kl-local-badge { grid-row: 1; grid-column: 2; }
   .kl-workspace { height: calc(100dvh - 104px); min-height: 580px; }
@@ -431,7 +431,7 @@ a { color: inherit; }
 }
 
 @media (max-width: 390px) {
-  .kl-main-nav a { padding-inline: 9px; }
+  .kl-main-nav a { padding-inline: 8px; }
   .kl-main-nav a svg { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .kl-app *, .kl-app *::before, .kl-app *::after { animation: none !important; transition: none !important; } }

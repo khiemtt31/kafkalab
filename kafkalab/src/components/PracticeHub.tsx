@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useKafkaStore } from "@/store/kafka-store";
 import type { PracticeCategory } from "@/hooks/useKafkaLab";
-import { useEffect } from "react";
 
 const categories: Array<{ id: PracticeCategory; title: string; description: string }> = [
   { id: "easy", title: "Easy", description: "Build the core vocabulary and mental model." },
@@ -18,7 +17,6 @@ const categories: Array<{ id: PracticeCategory; title: string; description: stri
 export function PracticeHub() {
   const progress = useKafkaStore((state) => state.practiceProgress);
   const selectCategory = useKafkaStore((state) => state.actions.selectPracticeCategory);
-  useEffect(() => { selectCategory?.(progress.selectedCategory ?? "easy"); }, [progress.selectedCategory, selectCategory]);
 
   return (
     <main id="main-content" className="kl-practice-page">

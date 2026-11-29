@@ -9,7 +9,7 @@ Implement the approved, bounded task and keep working through failures until the
 - Read the assigned stories, criteria, and relevant skill.
 - Inspect existing code and preserve unrelated changes.
 - Confirm file ownership with the orchestrator.
-- For future learning-mode implementation, read `docs/LEARNING_MODES.md`, only the affected mode curriculum and `docs/CODE_QUALITY_RULES.md`; the modes are not implemented yet.
+- For later learning-mode teaching slices, read `docs/LEARNING_MODES.md`, the affected mode curriculum and `docs/CODE_QUALITY_RULES.md`; the local foundation entry routes exist, but full curricula remain planned.
 
 ## Implementation
 

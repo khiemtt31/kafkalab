@@ -1,40 +1,55 @@
-# Learning modes — proposed contract (documentation only)
+# Three learning workspaces — foundation and proposed curricula
 
-Status: **proposed; not implemented**. This contract describes a future change. The current app still has Flow, Guide, Practice and seven Practice categories; it has no mode selector. Do not present the modes as available in the deployed app until implementation, tests and manual acceptance are recorded.
+Status: **the local `/learn` route/navigation foundation is `READY_FOR_MANUAL_TEST` after automated checks and fresh re-review; browser/user acceptance and deployment remain pending**. The full curricula and later UI/Practice improvements remain proposals. Existing Flow `/`, Guide `/guide` and Practice `/practice` remain in place; the bounded [foundation slice](WORKSPACE_FOUNDATION_SLICE.md) does not replace the [Flow/Guide contract](FLOW_GUIDE_LEARNING_REDESIGN.md).
 
-## Purpose and vocabulary
+## Decisions from learner QA
 
-One local-first Kafka simulator supports three **learning modes**: **Beginner**, **Medium**, and **High-level**. A mode changes the question, explanation depth, available exercises and progressive disclosure; it never changes what a Kafka record, offset, delivery attempt or commit means. A mode is not a quiz difficulty, access role, server environment or separate simulator.
+- Build **three distinct teaching workspaces**, not a single page with swapped copy: Beginner, Medium, High-level. They may share underlying UI primitives, the chart renderer and experiments; their questions, ordered learning paths, default focus and depth must be recognizably different.
+- Add a **mode landing page at `/learn`**, with direct routes `/learn/beginner`, `/learn/medium`, `/learn/high-level`. Keep `/` as Flow and `/guide` working with its one-record exercise. Preserve `/practice` and all seven existing quiz category URLs. `/customize` continues to return 404.
+- Keep **one shared Kafka simulation**, not one copy per workspace. Entering `/learn` or switching workspaces changes teaching/navigation only. Current records, group/partition positions, playback state, quiz answers and theme survive navigation. A reload still restores playback paused.
+- The learner selected **all 24 improvement topics**. [LEARNING_WORKSPACE_BACKLOG.md](LEARNING_WORKSPACE_BACKLOG.md) records them and their phased ownership; this first documentation phase defines architecture and learning paths, not 24 simultaneous UI implementations.
+- The next six choices were all selected: text wireframes, three workspace UI specifications, mobile/accessibility design, Practice integration design, and **only** the first bounded route/navigation code slice. [LEARNING_WORKSPACE_UI.md](LEARNING_WORKSPACE_UI.md) separates later design from the authorized [foundation implementation](WORKSPACE_FOUNDATION_SLICE.md).
 
-| Mode | Start here if | Primary outcome | Detailed curriculum |
+## Route contract and migration
+
+| URL | Local foundation | Later planned teaching |
+| --- | --- | --- |
+| `/` | Question-led Flow | Still the same shared Flow workspace and URL; new Learn navigation points to `/learn` |
+| `/guide` | Active lesson plus Send/Read/Save | Still works, including bookmarked URLs and the original exercise; Beginner links to the same exercise/action, not a second Kafka model |
+| `/learn` | Landing with three choices, honest shared state, optional validated Resume and links to existing surfaces | Expand only in a separately scoped slice |
+| `/learn/beginner` | Entry question and steps linking to the existing Guide exercise | Interactive one-record journey; [Beginner contract](BEGINNER_MODE.md) |
+| `/learn/medium` | Diagnostic entry question and links to Flow/Guide and existing Practice sets | Ownership, lag and delivery cases; [Medium contract](MEDIUM_MODE.md) |
+| `/learn/high-level` | Evidence/limits entry question and links to existing cases | Deeper design tradeoffs and replication boundaries; [High-level contract](HIGH_LEVEL_MODE.md) |
+| `/practice` and `/practice/{category}` | Hub and seven fixed categories | Unchanged destinations, questions, answers, IDs and URLs; workspaces recommend existing categories rather than cloning them |
+| `/customize` | 404 | Remains 404; no mode redirects into a removed route |
+
+`/practice/{category}` means the seven existing slugs (`easy`, `middle`, `hard`, `extreme-hard`, `most-common`, `trick`, `situation`), not a new catch-all route. `medium` is a learning workspace; `middle` is an existing quiz category. No `/` or `/guide` redirects are part of this design. On any workspace, a labelled link returns to `/learn`, and a visible link to `/` opens the *same current* Flow, not a new fixture. Header navigation must make the new Learn destination discoverable without hiding existing Flow, Guide or Practice.
+
+## Distinct presentation, common truth
+
+| Surface | Teaching shape | Default focus | Progression |
 | --- | --- | --- | --- |
-| Beginner | New to Kafka | Trace one record through append, read and save | [BEGINNER_MODE.md](BEGINNER_MODE.md) |
-| Medium | Comfortable with partitions and offsets | Diagnose group ownership, lag, replay and failure | [MEDIUM_MODE.md](MEDIUM_MODE.md) |
-| High-level | Designing or reviewing Kafka systems | Reason about guarantees, operational tradeoffs and model boundaries | [HIGH_LEVEL_MODE.md](HIGH_LEVEL_MODE.md) |
+| Beginner | Short, explicit send → read → save steps with definitions and a real path | One actual partition/record, optional technical detail | Suggested, not gated |
+| Medium | Investigate an owner, checkpoint or failure, predict, run and diagnose | Relevant Consumers, Offsets & lag or Delivery evidence | Suggested cases, revisitable |
+| High-level | Compare tradeoffs and model limits with source-backed claims | Relevant Replication/Delivery evidence plus limitations | Open-ended design reasoning |
 
-The three files are independent teaching contracts: each includes its own prerequisites, exercises, evidence, vocabulary and boundaries. The shared behavior below is specified only here to prevent three contradictory implementations.
+Use the **same snapshot and chart renderer** for all three; let each workspace set a default view/focus without removing the seven accessible perspectives or hiding correctness-critical evidence. Reuse the five existing experiment IDs: `keyed-ordering`, `replay-before-commit`, `commit-before-processing`, `worker-scaling`, `failure-retry-commit`. The beginner Guide exercise remains a single source of behavior; do not copy its reset/read/commit logic into a workspace. A workspace may link to the Guide exercise or present a shared component, but it must not create an independent exercise state. All Practice categories remain reachable irrespective of mode.
 
-Progression is suggested (Beginner → Medium → High-level), not enforced. All three can be selected at any time; suggested exit checks are instructional prompts, not certification.
+## Navigation, state and evidence
 
-## Cross-mode behavior
+1. Navigating between landing/workspaces/Flow/Guide/Practice is **passive**: it does not produce, poll, process, commit, rebalance, reset, load a fixture, start or stop playback, change quiz answers or replay captured evidence. Explicit Run/Send example/Read/Save/Commit/Reset controls retain their current effects and replacement notices. Beginner entry must not replace a saved workflow or the paused 24-record reference seed.
+2. A direct workspace URL is authoritative for that view; landing never auto-runs or redirects based on storage. A missing/invalid preference can highlight Beginner on the landing (without auto-navigation); a valid preference can offer **Resume [mode]**. **Entering any workspace, whether by direct bookmark, Resume or an in-app workspace link, updates the last-used ID** (`beginner`, `medium`, `high-level`) after client hydration in separate versioned browser storage. Visiting `/learn`, `/`, `/guide` or `/practice` does not change it. Storage failure leaves the last-used choice usable in memory without harming other stores. A direct URL must open its named workspace even when the previously saved preference disagrees.
+3. Preserve the existing versioned/recoverable workflow/chart, learning participation, Practice, and theme storage. Existing five experiment completions stay **global by stable experiment ID**; no new mode-specific mastery or path-progress persistence is authorized in this phase. Simulator reset, learning reset, Practice category reset and theme changes remain independent of the new preference. A future per-workspace progress feature needs its own design and migration.
+4. Keep one snapshot across in-app navigation. A live run remains live if the learner navigates (no hidden pause); a browser reload always restores it paused. Captured before/after results are labelled as past-run evidence, never treated as the current workflow. If an experiment replaces the shared simulation, state that clearly beside Run on every workspace that offers it; stale follow-up commits remain guarded.
+5. Essential record identity, partition, owner, application outcome, failure reason, read position, committed next offset and lag stay available in text when relevant to the question. Predictions, setup fixture, captured result and live chart are separately labelled. Mode choice is not a proficiency score, access control or change to Kafka semantics.
 
-1. Add one plainly labelled mode chooser reachable from Flow and Guide, with all three choices keyboard accessible. The current route stays `/` or `/guide`; `/practice` remains its own hub and seven existing category URLs remain valid. Do not introduce three copied routes or three simulation stores just to express a mode.
-2. The selected mode controls instructional copy, challenge ordering, default perspective and which *optional* detail is expanded. It does not suppress correctness-critical evidence: actual partition, owner, application outcome, committed next offset, failure reason and local-simulation disclaimer remain accessible in all modes. Retain the seven existing chart perspectives, five stable experiment IDs, the Guide's one-record exercise and all 350 existing questions.
-3. Choosing a mode must be passive: no record creation, reset, scenario run, offset commit, consumer rebalance, quiz answer change or captured-evidence replay occurs **because of selection**. Existing explicit actions such as Run, Send example, Read record, Save progress, Commit and Reset may still mutate the shared workflow according to their current contracts. Actions that replace a workflow must still warn before replacement.
-4. Keep one shared simulation snapshot across routes and modes. When learners switch modes, carry forward the currently selected workflow and pause state; show a clear note when a lesson's fixture is not the current workflow. Do not reinterpret old captured experiment results as current evidence.
-5. A missing or invalid mode preference defaults to Beginner **when the selector is implemented**. Save only the validated mode ID (`beginner`, `medium`, `high-level`) in independent versioned browser storage; storage failure leaves the selector usable in memory. Persisted workflow, quiz answers, learning progress, theme and independent resets are unchanged. Existing browser storage and bookmarked routes must migrate without losing progress. Selection is a preference, not a proficiency score, completion claim or permission boundary.
-6. The current paused 24-record reference workload remains the initial *simulator data* until a separately approved behavior change. Beginner should focus the view on one record/path instead of silently replacing that data; the one-record Guide exercise still resets only when the learner presses Send example.
-7. Beginners can open advanced detail deliberately; advanced learners can return to basic explanations without losing progress. Do not hide an explanation behind a score, gate, animation, tooltip alone or inaccessible canvas gesture. Quiz categories may be *recommended* per mode but cannot be renamed, filtered out or auto-reset by a mode switch.
+## Accessibility and content constraints
 
-## Evidence and accuracy
+Use native links for routes and native buttons for actions, clear focus order/visible focus, labels beyond color, screen-reader-friendly evidence, reduced-motion equivalents, and no page-level horizontal overflow at 320px/390px. Each workspace needs a short heading, concrete question, explicit action, visible evidence and a useful next step; optional detail must work by keyboard, not tooltip-only. Do not add three copies of chart logic, generic filler copy, dependencies or a backend. Follow [CODE_QUALITY_RULES.md](CODE_QUALITY_RULES.md) and [KAFKA_KNOWLEDGE_AUDIT.md](KAFKA_KNOWLEDGE_AUDIT.md); browser fixtures are educational, not Kafka wire/distributed-protocol or external side-effect proof.
 
-Every mode uses the same `src/core/kafka/` transitions through the shared store. Label predictions, fixture setup, captured before/after evidence and live chart state separately. Group lag is measured against committed next offset, not handler success. One partition has one active owner per group; reads, application outcomes and commits are distinct. Label simplified hash, synchronous rebalance, lab failed-commit safety policy, educational broker acknowledgements and absence of external side effects where relevant. Cross-check learner-facing guarantees against [KAFKA_KNOWLEDGE_AUDIT.md](KAFKA_KNOWLEDGE_AUDIT.md); the simulator does not implement Kafka wire/distributed protocols.
+## Delivery plan and gate
 
-## Delivery slices (future implementation, not authorized by this document)
-
-1. **Contract and content:** approve these curricula, vocabulary, scenarios and acceptance criteria; capture unknown design decisions before coding.
-2. **Preference and shell:** implement the single selector and validated independent preference with backward-compatible hydration; add mode-switch/reset/navigation tests.
-3. **Mode teaching surfaces:** adapt Flow/Guide without duplicating engine, store, charts, experiments or quiz data; add focused interaction and semantic tests.
-4. **Review and acceptance:** run current relevant tests, typecheck, lint and build; inspect diff; obtain fresh independent review; run [mode manual checks](MANUAL_TEST_CHECKLIST.md#18-three-learning-modes--proposed) before claiming delivery.
-
-No code was changed to implement these slices by the documentation request. [CODE_QUALITY_RULES.md](CODE_QUALITY_RULES.md) applies to each future slice.
+1. **Phase 1: architecture and paths (docs):** align this contract, the three isolated curricula, stories/criteria, route migration and the 24-topic backlog. This phase alone has no runtime acceptance claim.
+2. **Phase 2: authorized workspace foundation:** add routes, landing, validated preference and shared-state/direct-entry checks under [WORKSPACE_FOUNDATION_SLICE.md](WORKSPACE_FOUNDATION_SLICE.md). Keep old URLs working; do not call the full learning paths implemented from this shell.
+3. **Phase 3: later teaching, design and usability:** distinct active workspace journeys; Flow, Guide, Practice, mobile, accessibility and maintainability improvements in bounded slices from the backlog, not one broad rewrite.
+4. **Each implementation slice:** relevant tests, typecheck, lint, build, diff inspection, fresh review and applicable [manual mode checks](MANUAL_TEST_CHECKLIST.md#18-three-learning-modes--proposed). Manual acceptance and `READY_FOR_MANUAL_TEST` are not established by this document.

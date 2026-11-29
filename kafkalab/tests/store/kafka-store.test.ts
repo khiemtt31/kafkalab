@@ -12,6 +12,34 @@ describe("Kafka lab store adapter", () => {
     vi.useRealTimers();
   });
 
+  it("reads exactly one record at high rates, without changing ordinary playback", () => {
+    const actions = useKafkaStore.getState().actions;
+    actions.produceBatch?.({ count: 3, valuePrefix: "order" });
+    const consumerId = useKafkaStore.getState().snapshot.consumers[0].id;
+    actions.setConsumerAutoCommit?.(consumerId, false);
+    actions.setConsumerRate?.(consumerId, 100);
+    actions.startReadingOneRecord?.();
+    vi.advanceTimersByTime(100);
+    const afterOne = useKafkaStore.getState().snapshot;
+    expect(afterOne.running).toBe(false);
+    expect(afterOne.partitions.reduce((sum, partition) => sum + (partition.currentOffset ?? 0), 0)).toBe(1);
+    expect(afterOne.partitions.reduce((sum, partition) => sum + (partition.committedOffset ?? 0), 0)).toBe(0);
+    actions.startReading?.();
+    vi.advanceTimersByTime(100);
+    expect(useKafkaStore.getState().snapshot.running).toBe(true);
+    expect(useKafkaStore.getState().snapshot.partitions.reduce((sum, partition) => sum + (partition.currentOffset ?? 0), 0)).toBe(3);
+  });
+
+  it("cancels a pending one-record stop when ordinary Run takes over", () => {
+    const actions = useKafkaStore.getState().actions;
+    actions.produceBatch?.({ count: 3 });
+    actions.startReadingOneRecord?.();
+    actions.start?.();
+    vi.advanceTimersByTime(300);
+    expect(useKafkaStore.getState().snapshot.running).toBe(true);
+    actions.pause?.();
+  });
+
   it("produces records and appends a real metric sample", () => {
     const store = useKafkaStore.getState();
     store.actions.produce({ key: "user-42", value: "created" });

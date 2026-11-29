@@ -70,6 +70,7 @@ const consumerAutoCommit = new Map<string, boolean>();
 const consumerRemainders = new Map<string, number>();
 let producerRemainder = 0;
 let timer: ReturnType<typeof setInterval> | undefined;
+let readOneRecord = false;
 
 function stopTimer(): void {
   if (timer !== undefined) clearInterval(timer);
@@ -78,6 +79,7 @@ function stopTimer(): void {
 
 function resetRuntimeState(): void {
   stopTimer();
+  readOneRecord = false;
   consumerRates.clear();
   consumerAutoCommit.clear();
   consumerRemainders.clear();
@@ -386,8 +388,11 @@ function tick(store: StoreState): void {
     current = result.state;
     produced = result.produced;
   }
+  let readComplete = false;
   for (const group of current.groups) {
+    if (readComplete) break;
     for (const consumer of group.consumers) {
+      if (readComplete) break;
       if (consumer.status !== "running") continue;
       const rate = consumerRates.get(consumer.id) ?? 6;
       const accumulatorId = `${group.id}:${consumer.id}`;
@@ -405,14 +410,22 @@ function tick(store: StoreState): void {
         const shouldCommit = consumerAutoCommit.get(consumer.id) ?? true;
         if (shouldCommit) current = commitProcessedOffsets(current, group.id, consumer.id).state;
         consumed += 1;
+        if (readOneRecord) {
+          readComplete = true;
+          break;
+        }
       }
     }
+  }
+  if (readComplete) {
+    readOneRecord = false;
+    stopTimer();
   }
   const selected = findGroup(current, store.selectedGroupId);
   const lag = selected ? getGroupLag(current, selected.id).total : 0;
   appendMetric(current, { at: current.clock, produced, consumed, committed: 0, totalLag: lag });
   store.simulation = current;
-  store.snapshot = toSnapshot(current, store.selectedGroupId, true, store.snapshot.producerRunning, store.snapshot.producerRate, store.snapshot.simulationSpeed, store.snapshot.inspector, store.snapshot.activeScenario, produced / (TICK_MS / 1000), consumed / (TICK_MS / 1000), store.snapshot.resetRevision, store.snapshot.flowBaselineEventId);
+  store.snapshot = toSnapshot(current, store.selectedGroupId, !readComplete, readComplete ? false : store.snapshot.producerRunning, store.snapshot.producerRate, store.snapshot.simulationSpeed, store.snapshot.inspector, store.snapshot.activeScenario, produced / (TICK_MS / 1000), consumed / (TICK_MS / 1000), store.snapshot.resetRevision, store.snapshot.flowBaselineEventId);
 }
 
 function applyResult(store: StoreState, next: KafkaSimulationState): StoreState {
@@ -450,6 +463,7 @@ export const useKafkaStore = create<StoreState>((set, get) => {
   const actions: KafkaLabActions = {
     hydrate: () => {
       stopTimer();
+      readOneRecord = false;
       let raw: string | null = null;
       try {
         raw = window.localStorage.getItem(STORAGE_KEY);
@@ -537,18 +551,27 @@ export const useKafkaStore = create<StoreState>((set, get) => {
       return applyResult(store, addProducerInSimulation(next, generatedId).state);
     }),
     start: () => {
+      readOneRecord = false;
       startTimer();
       set((store) => ({ ...store, snapshot: { ...store.snapshot, running: true, producerRunning: true } }));
     },
     startReading: () => {
+      readOneRecord = false;
+      startTimer();
+      set((store) => ({ ...store, snapshot: { ...store.snapshot, running: true, producerRunning: false } }));
+    },
+    startReadingOneRecord: () => {
+      readOneRecord = true;
       startTimer();
       set((store) => ({ ...store, snapshot: { ...store.snapshot, running: true, producerRunning: false } }));
     },
     pause: () => {
+      readOneRecord = false;
       stopTimer();
       set((store) => ({ ...store, snapshot: { ...store.snapshot, running: false, producerRunning: false } }));
     },
     startProducer: () => {
+      readOneRecord = false;
       startTimer();
       set((store) => ({ ...store, snapshot: { ...store.snapshot, running: true, producerRunning: true } }));
     },
@@ -628,6 +651,7 @@ export const useKafkaStore = create<StoreState>((set, get) => {
     closeInspector: () => set((store) => ({ ...store, snapshot: { ...store.snapshot, inspector: undefined } })),
     loadScenario: (scenarioId) => set((store) => applyScenarioState(store, scenarioId)),
     runScenario: () => set((store) => {
+      readOneRecord = false;
       const scenarioId = store.snapshot.activeScenario?.id ?? initialScenario.id;
       let next = store.simulation;
       let scenarioInspector: InspectorTarget | undefined;

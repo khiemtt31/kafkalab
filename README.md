@@ -9,7 +9,7 @@
   </p>
 </div>
 
-> **Planning note:** Beginner, Medium and High-level learning modes are [documented as a future design](docs/LEARNING_MODES.md), **not yet implemented** in the app. The seven Practice categories below remain unchanged. Future changes follow the [maintainability rules](docs/CODE_QUALITY_RULES.md).
+> **Local foundation (not yet deployed or manually accepted):** `/learn` and three Beginner, Medium and High-level **entry routes** are implemented in the local source; they link to the existing Flow, Guide and Practice interactions. The complete [workspace curricula](docs/LEARNING_MODES.md) and [24 improvement topics](docs/LEARNING_WORKSPACE_BACKLOG.md) remain staged. The production links above still refer to the previously released version.
 
 ## Learn through cause and effect
 

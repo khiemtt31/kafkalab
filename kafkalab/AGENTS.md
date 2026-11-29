@@ -22,9 +22,9 @@ Read only the context needed for the request. Do not load every skill or documen
 
 For a relevant change, `improvement-qa.bot` is mandatory. It checks documentation before implementation and sends a bounded task to the developer.
 
-## Documentation-only mode planning
+## Learning workspaces — current bounded slice
 
-`../docs/LEARNING_MODES.md` and its separate Beginner, Medium and High-level curricula are **proposals, not currently implemented app behavior**. The current Flow/Guide/Practice routes and seven quiz categories remain unchanged. Do not add mode controls, storage, routes, or simulator forks without a separate implementation request. For documentation-only work, inspect links, statuses and the diff; do not claim runtime tests, build or manual UI acceptance. For future code changes follow `../docs/CODE_QUALITY_RULES.md`, the `learning-modes`/`code-quality` skills when relevant, and the current full verification scope.
+`../docs/LEARNING_MODES.md` proposes `/learn` and Beginner/Medium/High-level workspace routes over the existing Flow `/`, Guide `/guide` and Practice `/practice`. The user has authorized the **bounded first implementation slice** in `../docs/WORKSPACE_FOUNDATION_SLICE.md`: landing, routes, shared-state entry surfaces/navigation and validated last-used preference, plus narrow passive-navigation regressions. The three full curricula, UI design and the remaining 24-topic backlog are not authorized as a single code rewrite. Preserve existing routes, quiz categories and one shared simulator. For future code changes follow `../docs/CODE_QUALITY_RULES.md`, the `learning-modes`/`code-quality` skills and the full relevant test/typecheck/lint/build/fresh-review gate. Do not claim full curricula or manual acceptance from foundation alone.
 
 ## Completion behavior
 

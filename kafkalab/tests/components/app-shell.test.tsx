@@ -47,8 +47,18 @@ describe("shared application footer", () => {
   it("keeps the header navigation focused on Flow, Guide, and Practice", () => {
     render(<LabAppShell><main id="main-content">Route content</main></LabAppShell>);
     const navigation = screen.getByRole("navigation", { name: "Main navigation" });
-    expect(within(navigation).getAllByRole("link").map((link) => link.textContent)).toEqual(["Flow", "Guide", "Practice"]);
+    expect(within(navigation).getAllByRole("link").map((link) => link.textContent)).toEqual(["Flow", "Learn", "Guide", "Practice"]);
     expect(within(navigation).queryByText("Customize")).not.toBeInTheDocument();
+  });
+
+  it.each([
+    ["/", "Flow"], ["/learn", "Learn"], ["/learn/beginner", "Learn"], ["/learn/medium", "Learn"],
+    ["/learn/high-level", "Learn"], ["/guide", "Guide"], ["/practice", "Practice"], ["/practice/middle", "Practice"],
+  ])("marks the active destination on %s", (pathname, label) => {
+    fixtures.pathname = pathname;
+    render(<LabAppShell><main id="main-content">Route content</main></LabAppShell>);
+    const links = within(screen.getByRole("navigation", { name: "Main navigation" })).getAllByRole("link");
+    expect(links.filter((link) => link.getAttribute("aria-current") === "page").map((link) => link.textContent)).toEqual([label]);
   });
 
   it("renders supplied creator details and public links without a pending placeholder", () => {

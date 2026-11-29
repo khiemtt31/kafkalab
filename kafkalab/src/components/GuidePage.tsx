@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect } from "react";
 import Link from "next/link";
 import { useKafkaLabStoreAdapter, useKafkaStore } from "../store/kafka-store";
 import { kafkaQuizSources } from "../data/kafka-quiz/sources";
@@ -36,10 +35,6 @@ export function GuidePage() {
   const read = tutorialReady ? snapshot.partitions.reduce((total, partition) => total + (partition.currentOffset ?? 0), 0) : 0;
   const saved = tutorialReady ? snapshot.partitions.reduce((total, partition) => total + (partition.committedOffset ?? 0), 0) : 0;
 
-  useEffect(() => {
-    if (tutorialReady && snapshot.running && !snapshot.producerRunning && read > 0) actions.pause?.();
-  }, [tutorialReady, snapshot.running, snapshot.producerRunning, read, actions]);
-
   function sendExample() {
     actions.reset();
     const consumer = useKafkaStore.getState().snapshot.consumers[0];
@@ -54,7 +49,7 @@ export function GuidePage() {
       <div className="kl-first-record-heading"><span className="kl-overline">NEW TO KAFKA?</span><h2 id="exercise-title">Move your first order</h2><p>Send example replaces the current workflow with one record and automatic saving off.</p></div>
       <ol className="kl-first-record-steps">
         <li data-complete={tutorialReady}><span className="kl-first-record-number">1</span><strong>Send → store</strong><p>An order enters one partition.</p><button type="button" className="kl-button kl-button--red" onClick={sendExample}><LabIcon name="send" width="16" height="16" />{tutorialReady ? "Start fresh" : "Send example"}</button></li>
-        <li data-complete={read > 0}><span className="kl-first-record-number">2</span><strong>Read → process</strong><p>Read next moves. Saved next stays.</p><button type="button" className="kl-button kl-button--white" onClick={() => actions.startReading?.()} disabled={!tutorialReady || read > 0}><LabIcon name={read > 0 ? "check" : "play"} width="16" height="16" />{read > 0 ? "Record read" : "Read record"}</button></li>
+        <li data-complete={read > 0}><span className="kl-first-record-number">2</span><strong>Read → process</strong><p>Read next moves. Saved next stays.</p><button type="button" className="kl-button kl-button--white" onClick={() => actions.startReadingOneRecord?.()} disabled={!tutorialReady || read > 0}><LabIcon name={read > 0 ? "check" : "play"} width="16" height="16" />{read > 0 ? "Record read" : "Read record"}</button></li>
         <li data-complete={saved > 0}><span className="kl-first-record-number">3</span><strong>Save → resume safely</strong><p>Commit the next reading position.</p><button type="button" className="kl-button kl-button--white" onClick={() => worker && actions.commitConsumer(worker.id)} disabled={!tutorialReady || read === 0 || saved > 0}><LabIcon name="check" width="16" height="16" />{saved > 0 ? "Progress saved" : "Save progress"}</button></li>
       </ol>
       {tutorialReady ? <dl className="kl-first-record-evidence"><div><dt>Stored record</dt><dd>P{tutorialRecord.partition}:{tutorialRecord.offset}</dd></div><div><dt>Read next</dt><dd>{read}</dd></div><div><dt>Saved next</dt><dd>{saved}</dd></div></dl> : null}

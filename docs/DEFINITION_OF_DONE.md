@@ -1,8 +1,12 @@
 # Definition of Done
 
+## Authorized `/learn` foundation slice
+
+Follow [WORKSPACE_FOUNDATION_SLICE.md](WORKSPACE_FOUNDATION_SLICE.md) for the **bounded** implementation: landing/three entry routes, independent last-used preference and passive shared-state navigation. Require meaningful route/preference/regression tests, lint, build, typecheck, diff inspection and fresh review before `READY_FOR_MANUAL_TEST`; [manual section 18](MANUAL_TEST_CHECKLIST.md#18-three-learning-modes--proposed) lists foundation checks separately from later full-workspace lessons. Do not report all 24 [backlog](LEARNING_WORKSPACE_BACKLOG.md) items, detailed Practice changes or mobile/browser evidence complete without fresh proof. `COMPLETE` still requires user manual acceptance.
+
 ## Documentation-only design gate
 
-The three-mode [learning design](LEARNING_MODES.md) is a **proposal**, not an implementation milestone. For a documentation-only request, verify links, current/proposed/historical status language, mode isolation, code-quality review guidance and the diff. Record that runtime tests, typecheck, lint, build and manual mode checks were not run; do not use `READY_FOR_MANUAL_TEST` for unimplemented modes. Future implementation has its own full fresh gate and [manual section 18](MANUAL_TEST_CHECKLIST.md#18-three-learning-modes--proposed). This does not change existing section 17 manual acceptance.
+The three-workspace [learning design](LEARNING_MODES.md) and [24-item staged backlog](LEARNING_WORKSPACE_BACKLOG.md) are **proposals**, not an implementation milestone. For a documentation-only request, verify links, current/proposed/historical status language, route migration, shared-state/isolated curriculum contracts, code-quality review guidance and the diff. Record that runtime tests, typecheck, lint, build and manual mode checks were not run; do not use `READY_FOR_MANUAL_TEST` for unimplemented routes. Future implementation has its own full fresh gate and [manual section 18](MANUAL_TEST_CHECKLIST.md#18-three-learning-modes--proposed). This does not change existing section 17 manual acceptance.
 
 ## Current Flow/Guide learning redesign scope
 

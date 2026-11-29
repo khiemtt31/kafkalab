@@ -2,7 +2,7 @@
 
 This gate applies after every implementation handoff.
 
-For a documentation-only mode design, inspect affected documents, links, status claims and diff; mark mode implementation and manual verification **not run**. For a later implementation, use the current relevant tests, typecheck, lint, build and fresh review. The historical theme/dialog-removal exception does not prohibit tests for new work. Do not infer current test/browser PASS from previous milestone evidence or restore the removed `/customize` route or INSPECT STEP dialog.
+For the authorized `/learn` foundation implementation, use current relevant tests, typecheck, lint, build and fresh review; scope manual checks to foundation routes/navigation/preference and leave later full-workspace teaching/Practice checks pending. The earlier documentation-only design recorded runtime gates as NOT RUN and does not certify this slice. The historical theme/dialog-removal exception does not prohibit tests for new work. Do not infer current test/browser PASS from previous milestone evidence or restore the removed `/customize` route or INSPECT STEP dialog.
 
 ## Required evidence
 

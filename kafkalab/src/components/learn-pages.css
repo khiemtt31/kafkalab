@@ -1,0 +1,40 @@
+.kl-learn-page { width: min(1080px, 100%); margin: 0 auto; padding: clamp(28px, 5vw, 64px) clamp(16px, 4vw, 40px) 72px; }
+.kl-learn-intro { max-width: 760px; margin-bottom: 30px; }
+.kl-learn-intro h1 { margin: 0 0 13px; font-size: clamp(30px, 5vw, 48px); letter-spacing: -.045em; line-height: 1.12; }
+.kl-learn-intro p, .kl-learn-card p, .kl-learn-current p, .kl-learn-lesson p, .kl-learn-lesson li, .kl-learn-hint { color: var(--kl-muted); line-height: 1.65; }
+.kl-learn-intro p { margin: 0; font-size: 16px; }
+.kl-learn-back { margin-bottom: 22px; color: var(--kl-accent-ink); font-size: 13px; }
+.kl-learn-back a:hover, .kl-learn-links a:hover, .kl-learn-lesson a:hover { text-decoration: underline; }
+.kl-learn-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.kl-learn-card, .kl-learn-current, .kl-learn-lesson { min-width: 0; padding: clamp(18px, 3vw, 28px); border: 1px solid var(--kl-line); border-radius: 12px; background: var(--kl-surface); }
+.kl-learn-card { display: flex; flex-direction: column; }
+.kl-learn-card h2, .kl-learn-current h2, .kl-learn-lesson h2 { margin: 0 0 12px; font-size: 22px; letter-spacing: -.025em; }
+.kl-learn-card p { margin: 0 0 22px; font-size: 14px; }
+.kl-learn-card a { margin-top: auto; color: var(--kl-accent-ink); font-weight: 650; font-size: 14px; }
+.kl-learn-current { margin-top: 22px; }
+.kl-learn-current p { font-size: 13px; margin: 0 0 16px; }
+.kl-learn-current dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.kl-learn-current dl > div { min-width: 0; border-top: 1px solid var(--kl-line); padding-top: 10px; }
+.kl-learn-current dt, .kl-learn-lesson dt { font-size: 12px; color: var(--kl-muted); }
+.kl-learn-current dd { margin: 4px 0 0; overflow-wrap: anywhere; font-weight: 650; font-variant-numeric: tabular-nums; }
+.kl-learn-workspace-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(250px, 1fr); align-items: start; gap: 18px; }
+.kl-learn-workspace-grid .kl-learn-current { margin: 0; }
+.kl-learn-lesson p { font-size: 14px; margin: 12px 0; }
+.kl-learn-lesson ol { padding-left: 22px; margin: 8px 0; }
+.kl-learn-lesson li { padding-left: 5px; margin-bottom: 12px; font-size: 14px; }
+.kl-learn-lesson li strong { color: var(--kl-ink); }
+.kl-learn-lesson a, .kl-learn-links a, .kl-learn-resume a { color: var(--kl-accent-ink); font-weight: 650; }
+.kl-learn-lesson dl { margin: 0; }
+.kl-learn-lesson dl > div { border-top: 1px solid var(--kl-line); padding: 12px 0; }
+.kl-learn-lesson dd { margin: 4px 0 0; font-size: 14px; line-height: 1.6; }
+.kl-learn-links { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 24px; font-size: 13px; }
+.kl-learn-hint { margin: 20px 0 0; font-size: 13px; }
+.kl-learn-resume { margin: 0 0 18px; }
+.kl-learn-notice { padding: 12px 16px; border: 1px solid var(--kl-line); border-radius: 8px; background: var(--kl-surface-soft); color: var(--kl-ink); font-size: 13px; line-height: 1.5; }
+@media (max-width: 740px) {
+  .kl-learn-grid, .kl-learn-workspace-grid { grid-template-columns: 1fr; }
+  .kl-learn-workspace-grid .kl-learn-current { margin-top: 0; }
+}
+@media (max-width: 390px) {
+  .kl-learn-current dl { grid-template-columns: 1fr; }
+}

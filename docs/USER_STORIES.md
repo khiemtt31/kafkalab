@@ -1,20 +1,20 @@
 # User Stories
 
-## Proposed future stories — three learning modes (not implemented)
+## Three learning modes — foundation locally implemented, full teaching proposed
 
-These stories are design requirements only. [LEARNING_MODES.md](LEARNING_MODES.md) is the proposed contract; the current Flow/Guide/Practice stories below remain the implemented route contract.
+The `/learn` entry routes, shared-state navigation and validated preference in US-48/50 exist locally; automated checks and fresh review pass, but browser/user acceptance and deployment remain pending. Full active teaching in US-49 is still a design requirement. [LEARNING_MODES.md](LEARNING_MODES.md) is the route/state contract; the learner's [24 selected improvements](LEARNING_WORKSPACE_BACKLOG.md) are staged, not one implementation story.
 
-### US-48 Switch instructional depth without changing the workflow
+### US-48 Choose a separate learning workspace without changing the workflow
 
-As a learner, I can freely switch among Beginner, Medium and High-level on the existing Flow and Guide routes, so I can adjust the explanation while retaining the same records, group checkpoints, captured/live distinction and Practice progress.
+As a learner, I can open `/learn`, choose a distinct Beginner, Medium or High-level workspace and switch between their routes without running a lesson or changing the shared records, playback state, group checkpoints, captured/live distinction or Practice progress. Existing `/`, `/guide` and Practice bookmarks still work.
 
 ### US-49 Follow an isolated mode path
 
-As a learner, I can follow the chosen mode's documented questions, actions and actual evidence without a separate Kafka model, a quiz prerequisite or a tooltip-only explanation. I can still reach all seven chart views, five existing experiments and all Practice categories.
+As a learner, I can follow my workspace's distinct documented questions, actions and actual evidence without a separate Kafka model, a quiz prerequisite or a tooltip-only explanation. I can still reach all seven chart views, five existing experiments, the original Guide exercise and all Practice categories.
 
 ### US-50 Resume the learning preference safely
 
-As a learner, I can reload into a validated mode preference that is independent from simulator, Practice, learning participation and theme data; an invalid or blocked preference falls back to Beginner or in-memory selection without deleting existing progress.
+As a learner, I can open a bookmarked workspace directly even if my saved preference differs; entering it updates my last-used choice, but visiting landing/Flow/Guide/Practice does not. `/learn` may highlight a validated last-used workspace, or Beginner when none is valid, without automatically redirecting or erasing simulator, Practice, learning participation or theme state. Reload restores the same shared workflow paused.
 
 ## US-01 Produce and partition a message
 

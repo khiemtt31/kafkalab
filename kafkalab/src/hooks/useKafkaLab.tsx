@@ -146,6 +146,8 @@ export type KafkaLabActions = {
   start?: () => void;
   /** Run consumers without generating additional records. */
   startReading?: () => void;
+  /** Run consumers until one record has been read, then stop playback. */
+  startReadingOneRecord?: () => void;
   pause?: () => void;
   reset: () => void;
   loadReferenceFlow?: () => void;

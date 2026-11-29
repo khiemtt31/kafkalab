@@ -1,6 +1,8 @@
 # Medium mode — future teaching contract
 
-Status: **proposed, not implemented**. Shared state, navigation and persistence rules: [LEARNING_MODES.md](LEARNING_MODES.md).
+Status: **entry route ready for manual testing locally; complete diagnostic teaching path proposed, browser/user acceptance pending**. Shared state, navigation and persistence rules: [LEARNING_MODES.md](LEARNING_MODES.md).
+
+Local entry route: `/learn/medium`. Entry from `/learn` or a direct bookmark retains the shared current workflow; no lesson runs on arrival. Links go to the landing, current Flow, the existing Guide exercise and Practice. The fuller diagnostic workbench below is planned; the local entry screen does not run these cases or replace Beginner's step list or High-level's design comparison.
 
 ## Learner and outcome
 
@@ -19,9 +21,13 @@ Entry: freely selectable; the prerequisite is advice, not a gate. Suggested exit
 
 Emphasize Consumers, Offsets & lag, Delivery and Activity perspectives when they answer the current question; keep all seven perspectives accessible. Explain `max(logEndOffset - committedOffset, 0)` per partition, distinguish read position from commit lag, and scope a delivery outcome to its consumer group and attempt.
 
+Show a useful diagnostic prompt, one actual selected group/partition, a prediction, explicit Run with workflow-replacement notice, captured before/after evidence, and the next question. Render the same shared chart as Flow with a Medium default view, not a separate graph model. Changing the question, partition or perspective is passive. A stale retry/commit follow-up is disabled if the workflow, owner, position or attempt differs from captured evidence. Every generated explanation must distinguish an event that happened from an inference about an external service.
+
 ## Practice and feedback
 
 Recommend Middle, Hard and Situations as optional Practice sets. Require a causal explanation using an actual owner, record identity, attempt and offset where known; do not turn inferred application effects into observed measurements. Show the captured experiment comparison alongside a link to the **current** Flow.
+
+Existing experiment participation remains global by experiment ID. Suggested case order is not a mastery gate; the learner can switch to Beginner or High-level at any time without restarting a run.
 
 ## Boundaries
 
