@@ -1,8 +1,8 @@
 # Build Checklist
 
-## Current slice — `/learn` foundation and workspace UI design
+## Current rebuild progress
 
-status: `IN_PROGRESS` — foundation committed `d764ee1`; Beginner Send/Read/Save steps 1–3 implemented locally; automated checks and fresh review pass, browser acceptance pending; later curricula are underway.
+status: `IN_PROGRESS` — foundation committed `d764ee1`; Beginner steps 1–4 ready for manual testing locally after passing automated checks and fresh review; browser acceptance pending; later curricula are underway.
 
 - [x] Requirements QA bounded the request: document all four screen wireframes, distinct curricula, mobile/accessibility and future Practice integration; implement only four routes, header/navigation, last-used preference and honest shared-state entry surfaces. See [foundation contract](docs/WORKSPACE_FOUNDATION_SLICE.md), [UI design](docs/LEARNING_WORKSPACE_UI.md) and [24-topic backlog](docs/LEARNING_WORKSPACE_BACKLOG.md).
 - [x] Implement shell/routes, validated independent preference, direct-URL behavior, passive navigation, Guide and Practice entry regressions, and responsive theme-aware entry surfaces without forking simulator/quiz/experiments.
@@ -16,7 +16,15 @@ status: `IN_PROGRESS` — foundation committed `d764ee1`; Beginner Send/Read/Sav
 - [x] Final root gate after prediction-feedback coverage: 21 test files / 232 tests, lint, build, typecheck and diff check pass.
 - [x] Fresh independent [review](.agents/review/BEGINNER_ONE_RECORD_REVIEW.md): zero P0/P1/actionable P2.
 - [ ] Targeted browser/manual evidence; user acceptance remains pending.
-- [ ] Beginner keyed-ordering continuation; then Medium, High-level, Practice, chart, accessibility and remaining backlog slices as listed in the roadmap. All require bounded scope and fresh verification.
+- [ ] Beginner shared-chart path; then Medium, High-level, Practice, accessibility and remaining backlog slices as listed in the roadmap. All require bounded scope and fresh verification.
+
+### Beginner keyed-ordering continuation
+
+- [x] Add a Beginner-only view of the shared `keyed-ordering` challenge and evidence; leave Guide's all-experiments chooser unchanged.
+- [x] Verify passive route/prediction, explicit Run, actual same-partition offsets 0/1/2, unchanged other partitions, global stable-ID progress, and captured/stale labels.
+- [x] Root gate: 21 files / 233 tests, lint, build, typecheck and diff check pass.
+- [x] Fresh independent review: zero P0/P1/actionable P2.
+- [ ] Targeted browser/manual evidence; user acceptance remains pending.
 
 The earlier documentation-only proposal and historical build/release evidence below do not certify this implementation slice. Do not call the full three-workspace learning experience complete from foundation routes.
 

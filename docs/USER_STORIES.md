@@ -2,7 +2,7 @@
 
 ## Three learning modes — foundation locally implemented, full teaching proposed
 
-The `/learn` entry routes, shared-state navigation and validated preference in US-48/50 exist locally; automated checks and fresh review pass, but browser/user acceptance and deployment remain pending. Full active teaching in US-49 is still a design requirement. [LEARNING_MODES.md](LEARNING_MODES.md) is the route/state contract; the learner's [24 selected improvements](LEARNING_WORKSPACE_BACKLOG.md) are staged, not one implementation story.
+The `/learn` routes, shared-state navigation and validated preference in US-48/50 exist locally; Beginner steps 1–4 partially implement US-49 with shared exercises and the existing keyed-ordering experiment. Root automated checks pass; independent review/manual acceptance for step 4 and deployment remain pending. Medium/High-level active teaching, Beginner shared-chart path, and the remaining [24 selected improvements](LEARNING_WORKSPACE_BACKLOG.md) are still being built in bounded slices.
 
 ### US-48 Choose a separate learning workspace without changing the workflow
 

@@ -9,7 +9,7 @@
   </p>
 </div>
 
-> **Local foundation (not yet deployed or manually accepted):** `/learn` and three Beginner, Medium and High-level **entry routes** are implemented in the local source; they link to the existing Flow, Guide and Practice interactions. The complete [workspace curricula](docs/LEARNING_MODES.md) and [24 improvement topics](docs/LEARNING_WORKSPACE_BACKLOG.md) remain staged. The production links above still refer to the previously released version.
+> **Local rebuild (not yet deployed or manually accepted):** `/learn` and three Beginner, Medium and High-level routes are implemented locally. Beginner now has a shared Send/Read/Save exercise and keyed-ordering challenge; the full Medium/High-level paths and remaining [24 improvements](docs/LEARNING_WORKSPACE_BACKLOG.md) are still in progress. The production links above still refer to the previously released version.
 
 ## Learn through cause and effect
 

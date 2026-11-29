@@ -1,6 +1,6 @@
-# Three learning workspaces — foundation and proposed curricula
+# Three learning workspaces — foundation and staged curricula
 
-Status: **the local route/navigation foundation and Beginner Send/Read/Save steps 1–3 are `READY_FOR_MANUAL_TEST`** after 232 passing tests, typecheck/lint/build, and fresh review with zero P0/P1/actionable P2. Browser/user acceptance and deployment remain pending. Medium/High-level active curricula, Beginner keyed ordering, and later UI/Practice improvements remain staged. Existing Flow `/`, Guide `/guide` and Practice `/practice` remain in place; the bounded [foundation slice](WORKSPACE_FOUNDATION_SLICE.md) does not replace the [Flow/Guide contract](FLOW_GUIDE_LEARNING_REDESIGN.md).
+Status: **the route/navigation foundation and Beginner steps 1–4 are `READY_FOR_MANUAL_TEST` locally**; automated checks pass and fresh review reports zero P0/P1/actionable P2. Browser/user acceptance and deployment remain pending. The Beginner shared-chart path, Medium/High-level active curricula, and later UI/Practice improvements remain staged. Existing Flow `/`, Guide `/guide` and Practice `/practice` remain in place; the bounded [foundation slice](WORKSPACE_FOUNDATION_SLICE.md) does not replace the [Flow/Guide contract](FLOW_GUIDE_LEARNING_REDESIGN.md).
 
 ## Decisions from learner QA
 
@@ -8,7 +8,7 @@ Status: **the local route/navigation foundation and Beginner Send/Read/Save step
 - Add a **mode landing page at `/learn`**, with direct routes `/learn/beginner`, `/learn/medium`, `/learn/high-level`. Keep `/` as Flow and `/guide` working with its one-record exercise. Preserve `/practice` and all seven existing quiz category URLs. `/customize` continues to return 404.
 - Keep **one shared Kafka simulation**, not one copy per workspace. Entering `/learn` or switching workspaces changes teaching/navigation only. Current records, group/partition positions, playback state, quiz answers and theme survive navigation. A reload still restores playback paused.
 - The learner selected **all 24 improvement topics**. [LEARNING_WORKSPACE_BACKLOG.md](LEARNING_WORKSPACE_BACKLOG.md) records them and their phased ownership; this first documentation phase defines architecture and learning paths, not 24 simultaneous UI implementations.
-- The next six choices were all selected: text wireframes, three workspace UI specifications, mobile/accessibility design, Practice integration design, and an initial bounded route/navigation slice. The learner has since authorized continuing the complete rebuild in sequential bounded slices. [LEARNING_WORKSPACE_UI.md](LEARNING_WORKSPACE_UI.md) distinguishes delivered foundation and Beginner steps 1–3 from remaining design/implementation work.
+- The next six choices were all selected: text wireframes, three workspace UI specifications, mobile/accessibility design, Practice integration design, and an initial bounded route/navigation slice. The learner has since authorized continuing the complete rebuild in sequential bounded slices. [LEARNING_WORKSPACE_UI.md](LEARNING_WORKSPACE_UI.md) distinguishes the delivered foundation and Beginner steps 1–4 from remaining design/implementation work.
 
 ## Route contract and migration
 
@@ -17,7 +17,7 @@ Status: **the local route/navigation foundation and Beginner Send/Read/Save step
 | `/` | Question-led Flow | Still the same shared Flow workspace and URL; new Learn navigation points to `/learn` |
 | `/guide` | Active lesson plus Send/Read/Save | Still works, including bookmarked URLs and the original exercise; Beginner links to the same exercise/action, not a second Kafka model |
 | `/learn` | Landing with three choices, honest shared state, optional validated Resume and links to existing surfaces | Expand only in a separately scoped slice |
-| `/learn/beginner` | Shared interactive Send/Read/Save exercise with passive prediction; actual record identity, assigned owner, application outcome and separate positions | Continue with keyed-ordering and a focused shared-chart path; [Beginner contract](BEGINNER_MODE.md) |
+| `/learn/beginner` | Shared interactive Send/Read/Save exercise plus focused keyed-ordering lesson; both use the shared simulator/experiment runner | Add a focused shared-chart path and finish remaining curriculum; [Beginner contract](BEGINNER_MODE.md) |
 | `/learn/medium` | Diagnostic entry question and links to Flow/Guide and existing Practice sets | Ownership, lag and delivery cases; [Medium contract](MEDIUM_MODE.md) |
 | `/learn/high-level` | Evidence/limits entry question and links to existing cases | Deeper design tradeoffs and replication boundaries; [High-level contract](HIGH_LEVEL_MODE.md) |
 | `/practice` and `/practice/{category}` | Hub and seven fixed categories | Unchanged destinations, questions, answers, IDs and URLs; workspaces recommend existing categories rather than cloning them |

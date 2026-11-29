@@ -14,7 +14,7 @@
 .kl-learning-choice-number { display: grid; flex: none; place-items: center; width: 23px; height: 23px; border: 1px solid currentColor; border-radius: 50%; font-size: 11px; }
 .kl-learning-challenge { padding: 25px; border: 1px solid var(--kl-line); border-radius: 12px; background: var(--kl-surface); }
 .kl-learning-problem > span { color: var(--kl-accent-ink); font-size: 10px; font-weight: 750; letter-spacing: .1em; }
-.kl-learning-problem h3 { max-width: 760px; margin: 8px 0 21px; font-size: 24px; line-height: 1.35; font-weight: 650; letter-spacing: -.5px; }
+.kl-learning-problem h3, .kl-learning-problem h4 { max-width: 760px; margin: 8px 0 21px; font-size: 24px; line-height: 1.35; font-weight: 650; letter-spacing: -.5px; }
 .kl-learning-prediction { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; }
 .kl-learning-prediction legend { width: 100%; margin-bottom: 12px; color: var(--kl-muted); font-size: 13px; line-height: 1.55; }
 .kl-learning-prediction label { display: flex; align-items: flex-start; gap: 10px; padding: 13px 14px; border: 1px solid var(--kl-line); border-radius: 7px; background: var(--kl-surface-soft); cursor: pointer; font-size: 13px; line-height: 1.5; }
@@ -80,7 +80,7 @@
 .kl-learning-workbench--compact .kl-learning-progress { gap: 10px; font-size: 11px; }
 .kl-learning-workbench--compact .kl-learning-progress progress { flex: 1; max-width: 100px; min-width: 35px; }
 .kl-learning-workbench--compact .kl-learning-challenge { padding: 15px; }
-.kl-learning-workbench--compact .kl-learning-problem h3 { margin-bottom: 16px; font-size: 18px; }
+.kl-learning-workbench--compact .kl-learning-problem h3, .kl-learning-workbench--compact .kl-learning-problem h4 { margin-bottom: 16px; font-size: 18px; }
 .kl-learning-workbench--compact .kl-learning-prediction label { padding: 10px; font-size: 12px; }
 .kl-learning-workbench--compact .kl-learning-prediction legend { font-size: 12px; }
 .kl-learning-workbench--compact .kl-learning-run { display: grid; gap: 9px; }
@@ -130,7 +130,7 @@
   .kl-learning-chooser { grid-template-columns: 1fr 1fr; }
   .kl-learning-chooser button { min-height: 58px; padding: 10px; font-size: 11px; }
   .kl-learning-challenge, .kl-first-record { padding: 16px; }
-  .kl-learning-problem h3 { font-size: 20px; }
+  .kl-learning-problem h3, .kl-learning-problem h4 { font-size: 20px; }
   .kl-learning-run { display: grid; gap: 10px; }
   .kl-learning-run .kl-button { justify-self: start; }
   .kl-evidence-stages, .kl-evidence-stages[data-stage-count="3"] { grid-template-columns: 1fr; }

@@ -10,7 +10,7 @@
 
 The Next.js application lives in this directory. Its learning loop is **predict → run → inspect actual evidence → explain → try another case**. The shared simulator powers the chart, five causal challenges, and the first-record exercise.
 
-**Local foundation, not yet deployed or manually accepted:** The app now has a [`/learn` landing and three workspace entry routes](../docs/LEARNING_MODES.md), with a validated last-used choice and links to the existing Flow, Guide and Practice. The [Beginner](../docs/BEGINNER_MODE.md), [Medium](../docs/MEDIUM_MODE.md), and [High-level](../docs/HIGH_LEVEL_MODE.md) full curricula and [24 selected improvements](../docs/LEARNING_WORKSPACE_BACKLOG.md) are still staged. The existing Practice `middle` category is distinct from the Medium workspace. Production links here still show the prior release.
+**Local rebuild, not yet deployed or manually accepted:** The [`/learn` landing and three workspace routes](../docs/LEARNING_MODES.md) now include a validated last-used choice and Beginner's interactive Send/Read/Save and keyed-ordering lessons over the shared simulator. Medium/High-level paths, Beginner's shared chart path and the remaining [24 selected improvements](../docs/LEARNING_WORKSPACE_BACKLOG.md) are still in progress. Practice `middle` remains distinct from the Medium workspace. Production links here still show the prior release.
 
 ## Pages
 

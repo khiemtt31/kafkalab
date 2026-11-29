@@ -20,6 +20,10 @@
 .kl-learn-workspace-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(250px, 1fr); align-items: start; gap: 18px; }
 .kl-learn-workspace-grid .kl-learn-current { margin: 0; }
 .kl-learn-lesson p { font-size: 14px; margin: 12px 0; }
+.kl-learn-keyed-lesson { margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--kl-line); }
+.kl-learn-keyed-lesson > h3 { margin: 0 0 8px; font-size: 18px; }
+.kl-learn-keyed-lesson > p { margin: 0 0 16px; }
+.kl-learn-keyed-lesson .kl-learning-heading h3 { margin: 8px 0 16px; font-size: 20px; font-weight: 650; letter-spacing: -.6px; }
 .kl-learn-lesson ol { padding-left: 22px; margin: 8px 0; }
 .kl-learn-lesson li { padding-left: 5px; margin-bottom: 12px; font-size: 14px; }
 .kl-learn-lesson li strong { color: var(--kl-ink); }

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useKafkaStore } from "@/store/kafka-store";
 import { useWorkspacePreference, type WorkspaceMode, workspaceModes } from "@/learning/workspace-preference";
 import { OneRecordExercise } from "./OneRecordExercise";
+import { GuideExperiments } from "./GuideExperiments";
 import "./learn-pages.css";
 
 const modes = {
@@ -88,6 +89,11 @@ function WorkspaceContent({ mode }: { mode: WorkspaceMode }) {
     <h2 id="beginner-path">Trace one order</h2>
     <p>A partition is an ordered log. Its offsets are local to that partition; a multi-partition topic has no single global order.</p>
     <OneRecordExercise showPrediction />
+    <div className="kl-learn-keyed-lesson">
+      <h3 id="keyed-ordering-title">Next: what if the same key is sent again?</h3>
+      <p>With the partition count and partitioner unchanged, predict whether three events with one key share a partition and get offsets 0, 1, and 2. Run is the only action here that replaces the shared workflow.</p>
+      <GuideExperiments compact fixedExperiment="keyed-ordering" />
+    </div>
   </section>;
   if (mode === "medium") return <section className="kl-learn-lesson" aria-labelledby="medium-investigation">
     <h2 id="medium-investigation">Investigate a surprising result</h2>

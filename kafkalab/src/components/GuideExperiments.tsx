@@ -13,6 +13,7 @@ type Run = ExperimentResult & { prediction: number };
 type GuideExperimentsProps = {
   compact?: boolean;
   initialExperiment?: ExperimentId;
+  fixedExperiment?: ExperimentId;
   onExperimentChange?: (id: ExperimentId) => void;
   onResult?: (result: ExperimentResult) => void;
 };
@@ -33,10 +34,11 @@ const nextChallenge: Record<ExperimentId, ExperimentId> = {
   "failure-retry-commit": "replay-before-commit",
 };
 
-export function GuideExperiments({ compact = false, initialExperiment = "keyed-ordering", onExperimentChange, onResult }: GuideExperimentsProps) {
+export function GuideExperiments({ compact = false, initialExperiment = "keyed-ordering", fixedExperiment, onExperimentChange, onResult }: GuideExperimentsProps) {
   const { progress, hydrated, notice, hydrate, predict, complete, reset } = useLearningProgress();
   const snapshot = useKafkaStore((store) => store.snapshot);
-  const [activeId, setActiveId] = useState<ExperimentId>(initialExperiment);
+  const [selectedId, setSelectedId] = useState<ExperimentId>(fixedExperiment ?? initialExperiment);
+  const activeId = fixedExperiment ?? selectedId;
   const [runs, setRuns] = useState<Partial<Record<ExperimentId, Run>>>({});
   const [error, setError] = useState<string>();
   const instanceId = useId();
@@ -46,13 +48,30 @@ export function GuideExperiments({ compact = false, initialExperiment = "keyed-o
   const copy = challengeCopy[activeId];
   const entry = progress[activeId];
   const result = runs[activeId];
-  const completed = experiments.filter((candidate) => progress[candidate.id]?.completed).length;
+  const visibleExperiments = fixedExperiment ? experiments.filter((candidate) => candidate.id === fixedExperiment) : experiments;
+  const completed = visibleExperiments.filter((candidate) => progress[candidate.id]?.completed).length;
   const commitAllowed = result ? canCommitExperiment(result, snapshot) : false;
-  const stale = result && (result.revision !== (snapshot.resetRevision ?? 0) || result.after.group !== snapshot.selectedGroupId);
+  const keyedRecordsStillMatch = !fixedExperiment || result?.id !== "keyed-ordering" || (
+    !snapshot.running
+    && snapshot.messageCount === result.after.stored
+    && snapshot.partitions.length === result.after.partitions
+    && result.after.records.every((captured) => snapshot.partitions
+      .find((partition) => partition.id === captured.partition)?.messages
+      .some((record) => record.id === captured.id && record.key === captured.key && record.value === captured.value && record.offset === captured.offset))
+    && result.after.positions.every((captured) => {
+      const partition = snapshot.partitions.find((candidate) => candidate.id === captured.partition);
+      return partition?.logEndOffset === captured.end
+        && (partition.currentOffset ?? 0) === captured.read
+        && (partition.committedOffset ?? 0) === captured.committed
+        && (partition.assignedConsumerId ?? "unassigned") === captured.owner;
+    })
+  );
+  const stale = result && (result.revision !== (snapshot.resetRevision ?? 0)
+    || result.after.group !== snapshot.selectedGroupId || !keyedRecordsStillMatch);
   useEffect(() => hydrate(), [hydrate]);
 
   function choose(id: ExperimentId) {
-    setActiveId(id);
+    setSelectedId(id);
     setError(undefined);
     onExperimentChange?.(id);
   }
@@ -81,13 +100,13 @@ export function GuideExperiments({ compact = false, initialExperiment = "keyed-o
   return <section className={`kl-learning-workbench${compact ? " kl-learning-workbench--compact" : ""}`} aria-labelledby={titleId}>
     <header className="kl-learning-heading">
       <span className="kl-overline">{compact ? "LEARNING CHALLENGE" : "CHANGE ONE THING. FOLLOW THE RESULT."}</span>
-      <h2 id={titleId}>{compact ? "Predict what happens" : "What would happen if…?"}</h2>
+      {fixedExperiment ? <h3 id={titleId}>{lesson.title}</h3> : <h2 id={titleId}>{compact ? "Predict what happens" : "What would happen if…?"}</h2>}
     </header>
     <div className="kl-learning-progress">
-      <span>{completed} / {experiments.length} challenges explored</span>
-      <progress max={experiments.length} value={completed} aria-label="Challenges explored" />
+      <span>{completed} / {visibleExperiments.length} {fixedExperiment ? "lesson explored" : "challenges explored"}</span>
+      <progress max={visibleExperiments.length} value={completed} aria-label={fixedExperiment ? "Lesson explored" : "Challenges explored"} />
     </div>
-    {compact ? <label className="kl-learning-select">Choose a challenge
+    {fixedExperiment ? null : compact ? <label className="kl-learning-select">Choose a challenge
       <select value={activeId} onChange={(event) => choose(event.target.value as ExperimentId)}>
         {experiments.map((candidate, index) => <option key={candidate.id} value={candidate.id}>{index + 1}. {challengeCopy[candidate.id].label}{progress[candidate.id]?.completed ? " ✓" : ""}</option>)}
       </select>
@@ -101,7 +120,9 @@ export function GuideExperiments({ compact = false, initialExperiment = "keyed-o
     {notice ? <p className="kl-learning-notice" role="status">{notice}</p> : null}
     {error ? <p className="kl-learning-notice" role="alert">{error}</p> : null}
     <article className="kl-learning-challenge" data-experiment-id={activeId}>
-      <div className="kl-learning-problem"><span>CHALLENGE {lessonIndex + 1}</span><h3>{copy.symptom}</h3></div>
+      <div className="kl-learning-problem"><span>CHALLENGE {lessonIndex + 1}</span>
+        {fixedExperiment ? <h4>{copy.symptom}</h4> : <h3>{copy.symptom}</h3>}
+      </div>
       <fieldset className="kl-learning-prediction">
         <legend>{lesson.question}</legend>
         {lesson.choices.map((choice, index) => <label key={choice} className={entry?.prediction === index ? "is-selected" : undefined}>
@@ -114,7 +135,7 @@ export function GuideExperiments({ compact = false, initialExperiment = "keyed-o
         <button type="button" className="kl-button kl-button--red" disabled={!hydrated || entry?.prediction === undefined} onClick={run}>
           <LabIcon name="play" width="16" height="16" />{result ? "Run again" : "Run challenge"}
         </button>
-        <p>Run replaces the current workflow with this paused challenge. Practice answers are kept.</p>
+        <p role={fixedExperiment ? "note" : undefined}>Run replaces the current workflow with this paused challenge. Practice answers are kept.</p>
       </div>
       {result ? <div className="kl-learning-result" role="region" aria-label={`${lesson.title} captured evidence`}>
         {stale ? <p className="kl-learning-notice kl-learning-stale">The live workflow has changed. These are captured results from your earlier run.</p> : null}
@@ -132,12 +153,12 @@ export function GuideExperiments({ compact = false, initialExperiment = "keyed-o
         </div> : null}
         <div className="kl-learning-why"><h4>Why it happened</h4><p>{copy.why}</p></div>
         <div className="kl-learning-next-step"><strong>Try next</strong><p>{result.committed ? "The saved next offset moved. Test a crash before saving to discover why records replay." : copy.next}</p>
-          {activeId !== "failure-retry-commit" || result.committed ? <button type="button" className="kl-learning-text-button" onClick={() => choose(nextChallenge[activeId])}>Next challenge <LabIcon name="arrow" width="14" height="14" /></button> : null}
-          {!compact ? <Link href="/">Inspect current Flow <LabIcon name="arrow" width="14" height="14" /></Link> : null}
+          {!fixedExperiment && (activeId !== "failure-retry-commit" || result.committed) ? <button type="button" className="kl-learning-text-button" onClick={() => choose(nextChallenge[activeId])}>Next challenge <LabIcon name="arrow" width="14" height="14" /></button> : null}
+          {!compact && !fixedExperiment ? <Link href="/">Inspect current Flow <LabIcon name="arrow" width="14" height="14" /></Link> : null}
         </div>
         <details className="kl-learning-reference"><summary>Interview follow-up & model limits</summary><p>{lesson.followUp}</p><p>{lesson.boundary}</p></details>
       </div> : <p className="kl-learning-prompt">{entry?.completed ? "You explored this challenge earlier. Run it again for fresh evidence." : "Choose your prediction, then watch the change."}</p>}
     </article>
-    <button type="button" className="kl-learning-text-button kl-learning-reset" onClick={() => { reset(); setRuns({}); }}>Clear lesson progress</button>
+    {!fixedExperiment ? <button type="button" className="kl-learning-text-button kl-learning-reset" onClick={() => { reset(); setRuns({}); }}>Clear lesson progress</button> : null}
   </section>;
 }

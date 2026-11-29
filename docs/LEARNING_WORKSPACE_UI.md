@@ -1,6 +1,6 @@
 # Workspace UI design — wireframes and interaction contract
 
-Status: **design for all four `/learn` screens; foundation and Beginner steps 1–3 are implemented locally, and the learner authorized the remaining rebuild as sequential bounded slices**. Browser acceptance and deployment are pending; full Medium/High-level curricula, Beginner keyed-ordering, and later Practice/chart improvements remain planned in [LEARNING_WORKSPACE_BACKLOG.md](LEARNING_WORKSPACE_BACKLOG.md). [LEARNING_MODES.md](LEARNING_MODES.md) owns route, storage and shared-state semantics; the three mode curricula own Kafka lesson sequences.
+Status: **design for all four `/learn` screens; foundation and Beginner steps 1–4 are implemented locally, and the learner authorized the remaining rebuild as sequential bounded slices**. Review/manual acceptance for step 4 and deployment are pending; the Beginner shared-chart path, full Medium/High-level curricula, and later Practice/chart improvements remain planned in [LEARNING_WORKSPACE_BACKLOG.md](LEARNING_WORKSPACE_BACKLOG.md). [LEARNING_MODES.md](LEARNING_MODES.md) owns route, storage and shared-state semantics; the three mode curricula own Kafka lesson sequences.
 
 ## Shared frame
 
@@ -42,10 +42,11 @@ Where does an order go, and what does Save mean?
 1 Predict: Where will a sent record be stored? [Open existing Guide exercise]
 2 Observe: Explicit Send → actual record ID/key/partition-local offset and prediction feedback.
 3 Read one → assigned owner, application outcome, read next. Save → committed next; record stays stored.
+[Step 4: same key → one partition, offsets 0/1/2] [Run with replacement notice] [Captured evidence]
 [Open current Flow] [Easy Practice] [Most common Practice]
 ```
 
-The first active Beginner slice embeds the same shared Send example / Read record / Save progress component as `/guide`; it does not duplicate simulation actions. Entry and prediction remain passive. Prediction feedback appears only after the explicit Send action, and uses the actual resulting partition. Evidence names the real record ID/key, partition-local offset, assigned owner and application outcome; Read advances the read position without committing, and Save advances the group's committed next offset without removing the record. The later keyed-ordering continuation and focused shared-chart path remain planned. Keep concise definitions of partition, read position and committed next offset; advanced detail stays reachable deliberately.
+The first Beginner slice embeds the same shared Send example / Read record / Save progress component as `/guide`; it does not duplicate simulation actions. Entry and prediction remain passive. Prediction feedback appears only after the explicit Send action, and uses the actual resulting partition. Evidence names the real record ID/key, partition-local offset, assigned owner and application outcome; Read advances the read position without committing, and Save advances the group's committed next offset without removing the record. The keyed-ordering continuation now reuses only the stable `keyed-ordering` runner with captured evidence and explicit Run; a focused chart path remains planned. Keep concise definitions of partition, read position and committed next offset; advanced detail stays reachable deliberately.
 
 ## `/learn/medium` — diagnose a surprising outcome
 
