@@ -15,13 +15,13 @@ Status: **the foundation and all three active workspace curricula are implemente
 
 | URL | Current local implementation | Remaining work |
 | --- | --- | --- |
-| `/` | Question-led Flow | Still the same shared Flow workspace and URL; new Learn navigation points to `/learn` |
-| `/guide` | Active lesson plus Send/Read/Save | Still works, including bookmarked URLs and the original exercise; Beginner links to the same exercise/action, not a second Kafka model |
-| `/learn` | Landing with three choices, honest shared state, optional validated Resume and links to existing surfaces | Expand only in a separately scoped slice |
-| `/learn/beginner` | **Simple** workspace: shared Send/Read/Save exercise, focused keyed-ordering lesson, and embedded shared chart | Four-step concrete record path; existing URL and `beginner` preference ID remain for compatibility; [Simple contract](BEGINNER_MODE.md) |
-| `/learn/medium` | Four selectable diagnostic cases with shared experiment evidence and relevant live chart defaults | Ownership, lag and delivery cases; [Medium contract](MEDIUM_MODE.md) |
-| `/learn/high-level` | Five selectable tradeoff/limits cases, including explicit replay comparison and replication inspection | Delivery tradeoffs, broker boundaries and production proof; [High-level contract](HIGH_LEVEL_MODE.md) |
-| `/practice` and `/practice/{category}` | Hub and seven fixed categories | Unchanged destinations, questions, answers, IDs and URLs; workspaces recommend existing categories rather than cloning them |
+| `/` | Question-led Flow | Browser acceptance remains pending; no mode-specific implementation remains |
+| `/guide` | Active lesson plus Send/Read/Save | Browser acceptance remains pending; shared exercise remains the single action owner |
+| `/learn` | Landing with three choices, honest shared state, optional validated Resume and links to existing surfaces | Browser acceptance remains pending; cross-cutting navigation/accessibility polish remains |
+| `/learn/beginner` | **Simple** workspace: shared Send/Read/Save exercise, focused keyed-ordering lesson, and embedded shared chart | Browser acceptance and cross-cutting Practice/accessibility polish; existing URL and `beginner` preference ID remain stable; [Simple contract](BEGINNER_MODE.md) |
+| `/learn/medium` | Four selectable diagnostic cases with shared experiment evidence and relevant live chart defaults | Browser acceptance and cross-cutting Practice/accessibility polish; [Medium contract](MEDIUM_MODE.md) |
+| `/learn/high-level` | Five selectable tradeoff/limits cases, including explicit replay comparison and replication inspection | Browser acceptance and cross-cutting Practice/accessibility polish; [High-level contract](HIGH_LEVEL_MODE.md) |
+| `/practice` and `/practice/{category}` | Hub and seven fixed categories | Browser acceptance and separate Practice improvements remain; destinations and question banks stay unchanged |
 | `/customize` | 404 | Remains 404; no mode redirects into a removed route |
 
 `/practice/{category}` means the seven existing slugs (`easy`, `middle`, `hard`, `extreme-hard`, `most-common`, `trick`, `situation`), not a new catch-all route. `medium` is a learning workspace; `middle` is an existing quiz category. No `/` or `/guide` redirects are part of this design. On any workspace, a labelled link returns to `/learn`, and a visible link to `/` opens the *same current* Flow, not a new fixture. Header navigation must make the new Learn destination discoverable without hiding existing Flow, Guide or Practice.
