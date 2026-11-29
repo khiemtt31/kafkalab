@@ -59,15 +59,13 @@ A CLI deployment uploads the current local source, including uncommitted applica
 
 Browser state is origin-specific: existing localhost progress does not automatically transfer to the public Vercel domain. Publishing the app does not create a real Kafka backend or remote progress database. Deployment and automated checks do not replace the user's manual acceptance.
 
-## Current release — 2026-10-10
+## Current release — 2026-11-29
 
-The interactive Flow/Guide update is live at [kafkalab-six.vercel.app](https://kafkalab-six.vercel.app). Vercel confirms deployment `dpl_Fp36AJWHTspFwE9o5uSe5y1JCTSR` is `READY` with target `production`, and the production alias resolves to that deployment. Its immutable deployment URL is [kafkalab-piv18n0dj](https://kafkalab-piv18n0dj-ttkhiem310503-gmailcoms-projects.vercel.app); Vercel may require authentication for that immutable URL, while the production domain is publicly accessible.
+The three active learning workspaces are live at [kafkalab-six.vercel.app](https://kafkalab-six.vercel.app). Vercel confirms deployment `dpl_7KebBCGdBmHeDY9ndoJNKQmhN1w7` is `READY` with target `production`, and the production alias resolves to it. Its immutable deployment URL is [kafkalab-jop66i69i](https://kafkalab-jop66i69i-ttkhiem310503-gmailcoms-projects.vercel.app); Vercel may require authentication for that immutable URL, while the production domain is publicly accessible.
 
-This was a CLI upload of the reviewed local tree, including Flow/Guide and README changes that were uncommitted at deployment time. No Git commit or push was performed during deployment. The upload manifest contains 108 regular files plus one empty directory; all file hashes were verified against current local content, with environment files, credentials, and local artifacts excluded. The application manifest fingerprint (SHA-256 over the ordered application path/SHA-1 pairs) is `dd0a20be22cf3658b230f73ff962f03f5323bd40a4702feef3d04f786fbd30b0`.
+Release source is Git commit `4eeeb5b` (`Align three-mode completion docs`), pushed to `origin/main`. The CLI upload used the clean reviewed tree after that commit. Local verification passed: 236 tests across 21 files, lint, typecheck, production build and diff check. Fresh independent review found no code P0/P1/actionable P2 findings; two documentation-status findings were corrected before this deployment.
 
-The existing application passed local lint, typecheck, 206 tests across 19 files, and its final production build before this documentation-only release preparation. Fresh release review reports P0/P1/actionable P2 = 0. Vercel independently completes `npm ci`, the Next.js production build, and TypeScript compilation. Public HTTP verification passes all ten application routes with 200 and the removed `/customize` route with 404. These checks establish deployment and route availability; manual section 17 remains open for rendered layout, interaction, and learning acceptance.
-
-Local machine evidence, excluded from Git: `.agents/review/artifacts/flow-guide/vercel-inputs.json`, `vercel-source-summary.json`, `vercel-deployment.json`, and `vercel-route-smoke.json`. The [readiness report](../.agents/review/VERCEL_RELEASE_REVIEW.md) and [handoff checklist](../CHECKLIST.md) describe the verification scope.
+Public HTTP smoke verification passed: `/`, `/learn`, `/learn/beginner`, `/learn/medium`, `/learn/high-level`, `/guide` and `/practice` returned 200; `/customize` returned 404. These checks establish deployment and route availability. Browser interaction acceptance remains open for keyboard/screen-reader flow, mobile widths, reduced motion, all seven chart perspectives, live navigation and stale-evidence interactions; deployment does not create a real Kafka backend or remote progress database.
 
 ## Initial release dependency check — 2026-10-07
 
