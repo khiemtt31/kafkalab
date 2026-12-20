@@ -23,12 +23,12 @@ interface PointerState {
 }
 
 const PALETTE = [
-  "#3b82f6",
-  "#4285f4",
-  "#6366f1",
-  "#60a5fa",
-  "#94a3b8",
-  "#cbd5e1",
+  "#ef4444",
+  "#dc2626",
+  "#f87171",
+  "#b91c1c",
+  "#991b1b",
+  "#7f1d1d",
 ];
 
 function createParticle(width: number, height: number, randomAge = false): Particle {
