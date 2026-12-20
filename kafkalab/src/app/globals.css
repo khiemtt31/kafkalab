@@ -1,37 +1,39 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #f6f6f3;
-  --panel: #ffffff;
-  --panel-strong: #efefeb;
-  --border: #d4d4ce;
-  --text: #1e1e1b;
-  --muted: #686862;
-  --accent: #bd2c2c;
-  --danger: #a52020;
+  --bg: #ffffff;
+  --ink: #0f1115;
+  --muted: #5f6368;
+  --hairline: rgba(15, 17, 21, 0.08);
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
-html { background: var(--bg); }
-
+html,
 body {
   margin: 0;
+  padding: 0;
   min-width: 320px;
   background: var(--bg);
-  color: var(--text);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
 }
 
-button, input, select { font: inherit; }
-
-button { cursor: pointer; }
-
-button:focus-visible, input:focus-visible, select:focus-visible {
-  outline: 2px solid var(--accent);
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #3b82f6;
   outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
