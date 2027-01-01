@@ -1,39 +1,27 @@
 @import "tailwindcss";
 
-:root {
-  --bg: #09090b;
-  --ink: #ef4444;
-  --muted: #f87171;
-  --hairline: rgba(239, 68, 68, 0.16);
+html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-width: 320px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: #fffdf5;
+  background-image:
+    radial-gradient(ellipse 80% 70% at 15% 18%, #ffffff 0%, rgba(255, 255, 255, 0) 68%),
+    radial-gradient(ellipse 75% 65% at 88% 82%, #f7e6ad 0%, rgba(247, 230, 173, 0) 70%),
+    radial-gradient(ellipse 60% 55% at 72% 16%, rgba(254, 243, 199, 0.72) 0%, rgba(254, 243, 199, 0) 65%),
+    linear-gradient(135deg, #ffffff 0%, #fffdf4 38%, #fef6d8 72%, #f6e7b2 100%);
+  background-size: cover;
+  background-repeat: no-repeat;
 }
 
-* {
-  box-sizing: border-box;
-}
-
-html,
 body {
   margin: 0;
   padding: 0;
-  min-width: 320px;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
-}
-
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid #ef4444;
-  outline-offset: 2px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-  }
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: transparent;
 }
